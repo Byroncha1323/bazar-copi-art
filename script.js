@@ -1,10 +1,24 @@
 document.addEventListener("DOMContentLoaded", () => {
   const WHATSAPP_NUMBER = "50664760290";
   const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
+  const STORAGE_ORDER_KEY = "bazar_copi_art_saved_order_v1";
 
   function buildWhatsAppLinkWithText(text = "") {
     if (!text) return WHATSAPP_URL;
     return `${WHATSAPP_URL}?text=${encodeURIComponent(text)}`;
+  }
+
+  function saveOrderToPageMemory(orderText) {
+    if (!orderText) return;
+    try {
+      localStorage.setItem(STORAGE_ORDER_KEY, orderText);
+    } catch {
+      // Ignorar si el navegador bloquea storage
+    }
+    const floatLink = document.getElementById("whatsappFloatLink");
+    if (floatLink) {
+      floatLink.href = buildWhatsAppLinkWithText(orderText);
+    }
   }
 
   function escapeHTML(str) {
@@ -222,16 +236,60 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      const name = document.getElementById("customerName").value.trim();
-      const phone = document.getElementById("customerPhone")?.value.trim() || "";
+      const honeypot = document.getElementById("orderWebsite")?.value.trim() || "";
+      if (honeypot) {
+        if (formFeedback) {
+          formFeedback.textContent = "No se pudo procesar el envío.";
+        }
+        return;
+      }
+
+      const nameInput = document.getElementById("customerName");
+      const phoneInput = document.getElementById("customerPhone");
+      const detailsInput = document.getElementById("orderDetails");
+
+      const name = nameInput.value.trim();
+      const phone = phoneInput?.value.trim() || "";
       const service = document.getElementById("serviceType").value;
-      const details = document.getElementById("orderDetails").value.trim();
+      const details = detailsInput.value.trim();
+
+      [nameInput, phoneInput, detailsInput].forEach((el) => el?.removeAttribute("aria-invalid"));
+
+      if (name.length < 2) {
+        nameInput?.setAttribute("aria-invalid", "true");
+        nameInput?.focus();
+        if (formFeedback) {
+          formFeedback.textContent = "Por favor escribe tu nombre (mínimo 2 caracteres).";
+        }
+        return;
+      }
+
+      const phoneDigits = phone.replace(/\D/g, "");
+      if (phoneDigits.length < 8) {
+        phoneInput?.setAttribute("aria-invalid", "true");
+        phoneInput?.focus();
+        if (formFeedback) {
+          formFeedback.textContent = "Por favor ingresa un número de teléfono o WhatsApp válido (al menos 8 dígitos).";
+        }
+        return;
+      }
+
+      if (details.length < 5) {
+        detailsInput?.setAttribute("aria-invalid", "true");
+        detailsInput?.focus();
+        if (formFeedback) {
+          formFeedback.textContent = "Por favor describe brevemente tu pedido o consulta (mínimo 5 caracteres).";
+        }
+        return;
+      }
 
       const formattedMessage =
         `Hola Bazar Copi Art, mi nombre es ${name}` +
         (phone ? ` (Tel: ${phone})` : "") +
         `. Me interesa: ${service}. ` +
         `Detalles: ${details}`;
+
+      saveOrderToPageMemory(formattedMessage);
 
       if (formFeedback) {
         formFeedback.textContent = "Registrando tu pedido y abriendo WhatsApp...";
@@ -594,6 +652,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function renderCompletedOrderSummary(completedSnapshot, savedOrder) {
     const waFormatted = buildWhatsAppOrderText(completedSnapshot);
+    saveOrderToPageMemory(waFormatted);
     copyTextToClipboard(waFormatted);
 
     const nameInput = document.getElementById("customerName");

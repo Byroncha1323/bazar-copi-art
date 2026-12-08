@@ -25,6 +25,7 @@ function sanitizeDbForClient(db, session) {
     orders: db.orders || [],
     customers: db.customers || [],
     machines: db.machines || [],
+    crises: db.crises || [],
     backups: db.backups || [],
     storageStatus: getStorageStatus(),
     aiStatus: getAIStatus(),
@@ -340,6 +341,108 @@ export async function POST(request) {
       return Response.json(sanitizeDbForClient(saved, session));
     }
 
+    if (action === "upsert_crisis") {
+      const c = body.crisis && typeof body.crisis === "object" ? body.crisis : {};
+      if (!Array.isArray(db.crises)) db.crises = [];
+
+      const allowedTypes = new Set([
+        "video_viral",
+        "assistant_response",
+        "data_breach",
+        "supplier_down",
+        "other",
+      ]);
+      const typeLabels = {
+        video_viral: "Video viral contra la empresa",
+        assistant_response: "Respuesta inapropiada del asistente",
+        data_breach: "Filtración de base de datos",
+        supplier_down: "Proveedor clave dejó de operar",
+        other: "Otra queja o incidencia",
+      };
+      const allowedSeverities = new Set(["Crítica", "Alta", "Media"]);
+      const allowedStatuses = new Set(["Abierta", "En Respuesta", "Resuelta", "Cerrada"]);
+
+      const crisisType = allowedTypes.has(c.crisisType) ? c.crisisType : "other";
+      const crisisLabel = typeLabels[crisisType];
+      const severity = allowedSeverities.has(c.severity) ? c.severity : "Alta";
+      const status = allowedStatuses.has(c.status) ? c.status : "Abierta";
+      const title = String(c.title || "").trim().slice(0, 160) || crisisLabel;
+      const customerName = String(c.customerName || "Cliente").trim().slice(0, 120);
+      const phone = String(c.phone || "").trim().slice(0, 40);
+      const email = String(c.email || "").trim().slice(0, 120);
+      const originChannel = String(c.originChannel || "WhatsApp").trim().slice(0, 40);
+      const description = String(c.description || "").trim().slice(0, 2000);
+
+      const rawResponses = c.responses && typeof c.responses === "object" ? c.responses : {};
+      const responses = {
+        whatsapp: String(rawResponses.whatsapp || "").trim().slice(0, 2500),
+        email: String(rawResponses.email || "").trim().slice(0, 3500),
+        social: String(rawResponses.social || "").trim().slice(0, 2000),
+      };
+
+      const rawSent = c.channelsSent && typeof c.channelsSent === "object" ? c.channelsSent : {};
+      const channelsSent = {
+        whatsapp: Boolean(rawSent.whatsapp),
+        email: Boolean(rawSent.email),
+        social: Boolean(rawSent.social),
+      };
+
+      const idx = db.crises.findIndex((x) => x.id === c.id);
+      if (idx >= 0) {
+        db.crises[idx] = {
+          ...db.crises[idx],
+          crisisType,
+          crisisLabel,
+          title,
+          customerName,
+          phone,
+          email,
+          originChannel,
+          severity,
+          status,
+          description,
+          responses,
+          channelsSent,
+          updatedAt: now,
+        };
+      } else {
+        db.crises.unshift({
+          id: makeId("CRS", db.crises),
+          crisisType,
+          crisisLabel,
+          title,
+          customerName,
+          phone,
+          email,
+          originChannel,
+          severity,
+          status,
+          description,
+          responses,
+          channelsSent,
+          createdAt: now,
+          updatedAt: now,
+        });
+      }
+
+      const { db: saved } = await writeDatabase(db, {
+        reason: `Gestión Fase 5 (${title})`,
+        actor,
+      });
+      return Response.json(sanitizeDbForClient(saved, session));
+    }
+
+    if (action === "delete_crisis") {
+      if (!Array.isArray(db.crises)) db.crises = [];
+      db.crises = db.crises.filter((c) => c.id !== body.id);
+      const { db: saved } = await writeDatabase(db, {
+        createBackup: true,
+        reason: `Eliminación caso Fase 5 ${body.id}`,
+        actor,
+      });
+      return Response.json(sanitizeDbForClient(saved, session));
+    }
+
     if (action === "create_backup") {
       const { db: saved } = await writeDatabase(db, {
         createBackup: true,
@@ -375,6 +478,7 @@ export async function POST(request) {
       if (Array.isArray(snapshotData.orders)) updatedDb.orders = structuredClone(snapshotData.orders);
       if (Array.isArray(snapshotData.customers)) updatedDb.customers = structuredClone(snapshotData.customers);
       if (Array.isArray(snapshotData.machines)) updatedDb.machines = structuredClone(snapshotData.machines);
+      if (Array.isArray(snapshotData.crises)) updatedDb.crises = structuredClone(snapshotData.crises);
 
       const { db: saved } = await writeDatabase(updatedDb, {
         createBackup: true,

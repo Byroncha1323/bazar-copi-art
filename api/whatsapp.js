@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import { metric } from "@vercel/functions";
 import { getAIStatus, processCoherentMessage } from "./_lib/assistant.js";
 import { getStorageStatus, isMessageAlreadyProcessed } from "./_lib/db.js";
@@ -183,11 +184,28 @@ export async function POST(request) {
   const startedAt = performance.now();
 
   try {
+    const rawBody = await request.text();
     let body;
     try {
-      body = await request.json();
+      body = rawBody ? JSON.parse(rawBody) : {};
     } catch {
       return Response.json({ ok: false, error: "JSON inválido en la solicitud." }, { status: 400 });
+    }
+
+    // Verificar firma HMAC de Meta si WHATSAPP_APP_SECRET está configurado
+    if (body && body.object === "whatsapp_business_account" && process.env.WHATSAPP_APP_SECRET) {
+      const sigHeader = request.headers.get("x-hub-signature-256") || "";
+      const expectedSig =
+        "sha256=" +
+        crypto
+          .createHmac("sha256", process.env.WHATSAPP_APP_SECRET)
+          .update(rawBody, "utf8")
+          .digest("hex");
+      const a = Buffer.from(sigHeader);
+      const b = Buffer.from(expectedSig);
+      if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
+        return Response.json({ ok: false, error: "Firma de webhook inválida." }, { status: 403 });
+      }
     }
 
     // 1. Modo Chat Inteligente o Simulador desde la página web (aislado con prefijo web:)

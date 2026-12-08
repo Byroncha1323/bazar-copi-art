@@ -341,6 +341,124 @@ export function createInitialDatabase() {
         updatedAt: now,
       },
     ],
+    crises: [
+      {
+        id: "CRS-001",
+        crisisType: "video_viral",
+        crisisLabel: "Video viral contra la empresa",
+        title: "Queja por demora viralizada en redes",
+        customerName: "Camila Vargas",
+        phone: "50688441122",
+        email: "camila.vargas@ejemplo.cr",
+        originChannel: "Redes Sociales",
+        severity: "Crítica",
+        status: "En Respuesta",
+        description:
+          "Cliente publicó un video corto cuestionando el tiempo de entrega de un pedido de papelería personalizada.",
+        responses: {
+          whatsapp:
+            "Hola Camila 👋, te saludamos directamente desde Bazar Copi Art. Lamentamos muchísimo el inconveniente con el tiempo de entrega de tu pedido. Queremos resolverlo hoy mismo contigo: ya revisamos tu orden y podemos entregártela con prioridad o coordinar el reintegro si lo prefieres. ¿Me confirmas a qué hora te queda mejor pasar o recibirlo?",
+          email:
+            "Asunto: Disculpa oficial y solución inmediata a tu pedido — Bazar Copi Art\n\nEstimada Camila Vargas:\n\nRecibe un cordial saludo de parte del equipo de Bazar Copi Art.\n\nLamentamos sinceramente el retraso ocurrido con tu pedido. Nuestro compromiso es cumplir con entregas puntuales y transparentes, por lo que asumimos total responsabilidad.\n\nHemos priorizado tu solicitud en nuestra estación de producción y te ofrecemos entrega prioritaria hoy mismo junto con un detalle de cortesía por las molestias ocasionadas. Quedamos atentos a tu confirmación por este medio o al WhatsApp +506 6476-0290.\n\nAtentamente,\nAdministración · Bazar Copi Art",
+          social:
+            "En Bazar Copi Art escuchamos con respeto y transparencia cada comentario. Lamentamos la demora ocurrida en este caso puntual; ya nos comunicamos directamente con la clienta para darle solución inmediata hoy mismo y reforzamos nuestros controles de entrega. Seguimos comprometidos con atenderles con calidad y cercanía. 💛",
+        },
+        channelsSent: {
+          whatsapp: true,
+          email: true,
+          social: true,
+        },
+        createdAt: now,
+        updatedAt: now,
+      },
+      {
+        id: "CRS-002",
+        crisisType: "assistant_response",
+        crisisLabel: "Respuesta inapropiada del asistente",
+        title: "Respuesta confusa o poco empática del bot",
+        customerName: "Luis Fernando Mora",
+        phone: "50670112233",
+        email: "luis.mora@ejemplo.cr",
+        originChannel: "WhatsApp",
+        severity: "Alta",
+        status: "Abierta",
+        description:
+          "El asistente virtual dio una respuesta imprecisa sobre precios de folletos para docentes y generó molestia en el cliente.",
+        responses: {
+          whatsapp:
+            "Hola Luis Fernando 🙏, soy parte del equipo humano de Bazar Copi Art. Te pedimos una disculpa sincera por la respuesta confusa de nuestro asistente automático. Con mucho gusto te atiendo personalmente: para docentes tenemos precio especial en folletos desde ₡20 por página según volumen. ¿Cuántas páginas necesitas imprimir para cotizarte exacto?",
+          email:
+            "Asunto: Seguimiento personalizado a tu consulta — Bazar Copi Art\n\nEstimado Luis Fernando Mora:\n\nTe ofrecemos una disculpa por la respuesta imprecisa generada por nuestro asistente automatizado.\n\nEn Bazar Copi Art valoramos tu tiempo y ya ajustamos la configuración del asistente para evitar este error. Confirmamos que contamos con tarifa especial para docentes en folletos y guías de estudio. Si nos compartes la cantidad de páginas o el archivo, te enviamos la cotización exacta de inmediato.\n\nCordialmente,\nEquipo de Atención · Bazar Copi Art",
+          social:
+            "¡Gracias por avisarnos! 🙏 Ya corregimos una respuesta automática imprecisa en nuestro asistente y nuestro equipo humano está atendiendo personalmente el caso. En Bazar Copi Art siempre priorizamos el trato claro, honesto y cercano.",
+        },
+        channelsSent: {
+          whatsapp: true,
+          email: false,
+          social: false,
+        },
+        createdAt: now,
+        updatedAt: now,
+      },
+      {
+        id: "CRS-003",
+        crisisType: "data_breach",
+        crisisLabel: "Filtración de base de datos",
+        title: "Alerta de seguridad y protección de datos",
+        customerName: "Comité de Clientes",
+        phone: "",
+        email: "contacto@ejemplo.cr",
+        originChannel: "Correo Electrónico",
+        severity: "Crítica",
+        status: "Abierta",
+        description:
+          "Protocolo preventivo ante sospecha de exposición de datos de contacto de clientes en registros de pedidos.",
+        responses: {
+          whatsapp:
+            "Hola, te escribimos de Bazar Copi Art 🔒. Queremos informarte de manera transparente sobre una revisión de seguridad que realizamos en nuestros registros de pedidos. Ya bloqueamos el acceso, rotamos credenciales y verificamos que no manejamos datos bancarios ni contraseñas de clientes. Si recibes algún mensaje sospechoso a nuestro nombre, por favor repórtanoslo aquí al +506 6476-0290.",
+          email:
+            "Asunto: Aviso importante de seguridad y protección de datos — Bazar Copi Art\n\nEstimado(a) cliente:\n\nEn Bazar Copi Art la privacidad y confianza de nuestros clientes es prioridad.\n\nLe informamos que detectamos y contuvimos de inmediato un incidente de acceso en registros de contacto. Como medida inmediata:\n1. Revocamos sesiones y actualizamos todas las claves de acceso.\n2. Reforzamos el cifrado y la verificación de seguridad.\n3. Confirmamos que no almacenamos datos de tarjetas ni cuentas bancarias.\n\nSi nota cualquier comunicación inusual, contáctenos de inmediato al +506 6476-0290.\n\nAtentamente,\nDirección · Bazar Copi Art",
+          social:
+            "Comunicado oficial 🔒: En Bazar Copi Art actuamos con total transparencia. Detectamos y contuvimos una incidencia técnica en registros de contacto, reforzamos nuestras medidas de seguridad y confirmamos que no almacenamos datos financieros. Nuestro canal oficial único es el WhatsApp +506 6476-0290.",
+        },
+        channelsSent: {
+          whatsapp: false,
+          email: true,
+          social: false,
+        },
+        createdAt: now,
+        updatedAt: now,
+      },
+      {
+        id: "CRS-004",
+        crisisType: "supplier_down",
+        crisisLabel: "Proveedor clave dejó de operar",
+        title: "Desabasto por cierre de proveedor de insumos",
+        customerName: "Sofía Jiménez",
+        phone: "50660998877",
+        email: "sofia.jimenez@ejemplo.cr",
+        originChannel: "WhatsApp",
+        severity: "Alta",
+        status: "En Respuesta",
+        description:
+          "Nuestro proveedor principal de tazas y bolsas personalizadas dejó de operar, afectando 3 pedidos pendientes.",
+        responses: {
+          whatsapp:
+            "Hola Sofía ✨, te saludamos de Bazar Copi Art. Queremos ser muy transparentes contigo: nuestro proveedor habitual de tazas dejó de operar esta semana, pero ya activamos un proveedor alterno certificado para cumplir con tu pedido. Solo podría variar el tiempo de entrega en 24 horas. ¿Te parece bien mantenerlo o prefieres cambiar por otro artículo de regalo disponible hoy?",
+          email:
+            "Asunto: Actualización transparente sobre tu pedido personalizado — Bazar Copi Art\n\nEstimada Sofía Jiménez:\n\nTe escribimos para informarte oportunamente sobre una situación externa con uno de nuestros proveedores de artículos de regalo.\n\nPara no afectar la calidad de tu pedido, ya coordinamos con un proveedor respaldo de igual calidad. Tu entrega se mantiene programada con un ajuste máximo de 24 horas, o bien puedes elegir un cambio inmediato o devolución sin costo.\n\nAgradecemos mucho tu comprensión y confianza.\n\nAtentamente,\nBazar Copi Art",
+          social:
+            "Aviso a nuestra comunidad 🙌: Ante el cierre imprevisto de un proveedor externo, en Bazar Copi Art ya activamos proveedores alternos para garantizar la misma calidad en papelería y regalos personalizados. Si tienes un pedido activo, te contactamos directamente para coordinar tu entrega.",
+        },
+        channelsSent: {
+          whatsapp: true,
+          email: false,
+          social: false,
+        },
+        createdAt: now,
+        updatedAt: now,
+      },
+    ],
     backups: [],
   };
 }
@@ -610,6 +728,7 @@ function normalizeDbShape(raw) {
     orders: Array.isArray(raw.orders) ? raw.orders : [],
     customers: Array.isArray(raw.customers) ? raw.customers : [],
     machines: Array.isArray(raw.machines) ? raw.machines : base.machines,
+    crises: Array.isArray(raw.crises) ? raw.crises : base.crises,
     backups: Array.isArray(raw.backups) ? raw.backups : [],
   };
 }
@@ -753,6 +872,7 @@ function buildSnapshotPayload(db) {
     orders: db.orders,
     customers: db.customers,
     machines: db.machines,
+    crises: db.crises || [],
   });
 }
 

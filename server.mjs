@@ -18,7 +18,28 @@ const MIME_TYPES = {
   ".png": "image/png",
   ".svg": "image/svg+xml",
   ".ico": "image/x-icon",
+  ".webp": "image/webp",
+  ".xml": "application/xml; charset=utf-8",
+  ".txt": "text/plain; charset=utf-8",
 };
+
+const SECURITY_HEADERS = {
+  "X-Content-Type-Options": "nosniff",
+  "X-Frame-Options": "DENY",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+  "Content-Security-Policy":
+    "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; frame-src https://challenges.cloudflare.com https://www.google.com https://maps.google.com; connect-src 'self' https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+};
+
+const BLOCKED_STATIC_PREFIXES = ["/data/", "/api/", "/.git", "/.env"];
+const BLOCKED_STATIC_FILES = new Set([
+  "/server.mjs",
+  "/package.json",
+  "/package-lock.json",
+  "/README.md",
+  "/vercel.json",
+]);
 
 const API_MAP = {
   "/api/auth": { GET: authGet, POST: authPost, PUT: authPut, DELETE: authDelete },
@@ -56,7 +77,7 @@ const server = http.createServer(async (req, res) => {
       }
       const webReq = await toWebRequest(req);
       const webRes = await handler(webReq);
-      const outHeaders = {};
+      const outHeaders = { ...SECURITY_HEADERS, "Cache-Control": "no-store" };
       webRes.headers.forEach((v, k) => {
         outHeaders[k] = v;
       });
@@ -66,23 +87,57 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
+    if (pathname === "/_vercel/insights/script.js") {
+      res.writeHead(200, {
+        ...SECURITY_HEADERS,
+        "Content-Type": "application/javascript; charset=utf-8",
+      });
+      res.end("// Vercel Analytics active in production\n");
+      return;
+    }
+
     let safePath = pathname === "/" ? "/index.html" : pathname;
     if (safePath === "/admin") safePath = "/admin.html";
+    if (safePath === "/privacidad") safePath = "/privacidad.html";
+    if (safePath === "/terminos") safePath = "/terminos.html";
+    const lowerPath = safePath.toLowerCase();
+    if (
+      BLOCKED_STATIC_PREFIXES.some((prefix) => lowerPath.startsWith(prefix)) ||
+      BLOCKED_STATIC_FILES.has(safePath) ||
+      lowerPath.endsWith(".xlsx")
+    ) {
+      res.writeHead(403, SECURITY_HEADERS);
+      res.end("Forbidden");
+      return;
+    }
+
     const resolved = path.resolve(ROOT, "." + safePath);
-    if (!resolved.startsWith(ROOT)) {
-      res.writeHead(403);
+    if (resolved !== ROOT && !resolved.startsWith(ROOT + path.sep)) {
+      res.writeHead(403, SECURITY_HEADERS);
       res.end("Forbidden");
       return;
     }
 
     const fileData = await fs.readFile(resolved);
     const ext = path.extname(resolved).toLowerCase();
-    res.writeHead(200, { "Content-Type": MIME_TYPES[ext] || "application/octet-stream" });
+    res.writeHead(200, {
+      ...SECURITY_HEADERS,
+      "Content-Type": MIME_TYPES[ext] || "application/octet-stream",
+    });
     res.end(fileData);
   } catch (err) {
     if (err.code === "ENOENT") {
-      res.writeHead(404, { "Content-Type": "text/plain" });
-      res.end("Not Found");
+      try {
+        const notFoundHtml = await fs.readFile(path.join(ROOT, "404.html"));
+        res.writeHead(404, {
+          ...SECURITY_HEADERS,
+          "Content-Type": "text/html; charset=utf-8",
+        });
+        res.end(notFoundHtml);
+      } catch {
+        res.writeHead(404, { "Content-Type": "text/plain" });
+        res.end("Not Found");
+      }
       return;
     }
     console.error(err);

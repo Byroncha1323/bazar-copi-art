@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mi Negocio | Bazar Copi Art</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#633d52" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -17,7 +21,7 @@
   <section class="login-screen" id="loginView">
     <div class="login-card">
       <div class="login-brand">
-        <img src="assets/logo-copiart.jpg" alt="Logo Bazar Copi Art" class="login-logo" />
+        <img src="assets/logo-copiart-opt.jpg" alt="Logo Bazar Copi Art" class="login-logo" width="64" height="64" />
         <h1>Bazar Copi Art</h1>
         <p>Control del Negocio: Ventas, Excel, Inventario y Máquinas</p>
       </div>
@@ -76,6 +80,7 @@
       <button type="button" class="admin-tab-btn" data-tab="inventario">📦 Inventario</button>
       <button type="button" class="admin-tab-btn" data-tab="clientes">👥 Clientes</button>
       <button type="button" class="admin-tab-btn" data-tab="maquinas">🖨️ Máquinas</button>
+      <button type="button" class="admin-tab-btn" data-tab="crisis">🛡️ Fase 5: Crisis</button>
       <button type="button" class="admin-tab-btn" data-tab="respaldos">⚙️ Copias y WhatsApp</button>
     </nav>
 
@@ -291,7 +296,112 @@
         </div>
       </section>
 
-      <!-- PESTAÑA 6: COPIAS DE SEGURIDAD, WHATSAPP Y CONTRASEÑA -->
+      <!-- PESTAÑA 6: FASE 5 — CRISIS CRÍTICAS Y RETO MULTICANAL -->
+      <section class="admin-panel" id="tab-crisis">
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h2>🛡️ Fase 5: Gestión de Crisis Críticas y Reto Multicanal</h2>
+              <p class="admin-topbar-sub">
+                Crea quejas o incidentes y responde en los <strong>3 canales (WhatsApp, Correo Electrónico y Redes Sociales)</strong> con <strong>coherencia de marca</strong> y <strong>tono adaptado</strong>.
+              </p>
+            </div>
+            <div class="toolbar">
+              <button type="button" class="btn btn-primary btn-sm" id="newCrisisBtn">+ Nueva Queja / Crisis</button>
+            </div>
+          </div>
+
+          <div class="crisis-strategy-banner">
+            <div class="crisis-strategy-item">
+              <span class="crisis-strategy-tag">1. 4 Crisis Críticas</span>
+              <p>Video viral contra la empresa · Respuesta inapropiada del asistente · Filtración de base de datos · Proveedor clave dejó de operar.</p>
+            </div>
+            <div class="crisis-strategy-item">
+              <span class="crisis-strategy-tag">2. El Reto Multicanal</span>
+              <p>3 versiones distintas adaptadas para <strong>WhatsApp</strong>, <strong>Correo Electrónico</strong> y <strong>Redes Sociales</strong>.</p>
+            </div>
+            <div class="crisis-strategy-item">
+              <span class="crisis-strategy-tag">3. Estrategia de Respuesta</span>
+              <p>Tono adaptado por canal manteniendo la cercanía, honestidad y responsabilidad de <strong>Bazar Copi Art</strong>.</p>
+            </div>
+          </div>
+
+          <div class="crisis-playbook-grid" id="crisisPlaybookGrid">
+            <article class="crisis-playbook-card" data-crisis-type="video_viral">
+              <div class="crisis-playbook-top">
+                <span class="crisis-icon">📹</span>
+                <span class="badge badge-danger">Crisis 1</span>
+              </div>
+              <h4>Video viral contra la empresa</h4>
+              <p>Contención rápida, empatía pública y solución directa con el cliente afectado.</p>
+              <button type="button" class="btn btn-outline btn-xs js-create-from-scenario" data-scenario="video_viral">+ Crear queja</button>
+            </article>
+
+            <article class="crisis-playbook-card" data-crisis-type="assistant_response">
+              <div class="crisis-playbook-top">
+                <span class="crisis-icon">🤖</span>
+                <span class="badge badge-warn">Crisis 2</span>
+              </div>
+              <h4>Respuesta inapropiada del asistente</h4>
+              <p>Disculpa humana inmediata, corrección de la información y atención personalizada.</p>
+              <button type="button" class="btn btn-outline btn-xs js-create-from-scenario" data-scenario="assistant_response">+ Crear queja</button>
+            </article>
+
+            <article class="crisis-playbook-card" data-crisis-type="data_breach">
+              <div class="crisis-playbook-top">
+                <span class="crisis-icon">🔐</span>
+                <span class="badge badge-danger">Crisis 3</span>
+              </div>
+              <h4>Filtración de base de datos</h4>
+              <p>Transparencia total, medidas de contención técnica y aviso preventivo oficial.</p>
+              <button type="button" class="btn btn-outline btn-xs js-create-from-scenario" data-scenario="data_breach">+ Crear queja</button>
+            </article>
+
+            <article class="crisis-playbook-card" data-crisis-type="supplier_down">
+              <div class="crisis-playbook-top">
+                <span class="crisis-icon">🚚</span>
+                <span class="badge badge-warn">Crisis 4</span>
+              </div>
+              <h4>Proveedor clave dejó de operar</h4>
+              <p>Activación de proveedor alterno, aviso oportuno y opciones claras al cliente.</p>
+              <button type="button" class="btn btn-outline btn-xs js-create-from-scenario" data-scenario="supplier_down">+ Crear queja</button>
+            </article>
+          </div>
+        </div>
+
+        <div class="stats-grid" id="crisisKpiGrid"></div>
+
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h3>📋 Quejas Registradas y Respuestas en los 3 Canales</h3>
+              <p class="admin-topbar-sub">Haz clic en cualquier caso para editar las 3 versiones de respuesta, copiarlas o enviarlas por WhatsApp / Correo / Redes.</p>
+            </div>
+            <div class="toolbar">
+              <input type="search" id="crisisSearchInput" placeholder="Buscar queja, cliente o crisis..." style="max-width: 240px;" />
+              <select id="crisisTypeFilter" style="max-width: 220px;">
+                <option value="all">Todas las crisis</option>
+                <option value="video_viral">1. Video viral</option>
+                <option value="assistant_response">2. Respuesta del asistente</option>
+                <option value="data_breach">3. Filtración de BD</option>
+                <option value="supplier_down">4. Proveedor dejó de operar</option>
+                <option value="other">Otra queja</option>
+              </select>
+              <select id="crisisStatusFilter" style="max-width: 170px;">
+                <option value="all">Todos los estados</option>
+                <option value="Abierta">Abierta</option>
+                <option value="En Respuesta">En Respuesta</option>
+                <option value="Resuelta">Resuelta</option>
+                <option value="Cerrada">Cerrada</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="crisis-list" id="crisisList"></div>
+        </div>
+      </section>
+
+      <!-- PESTAÑA 7: COPIAS DE SEGURIDAD, WHATSAPP Y CONTRASEÑA -->
       <section class="admin-panel" id="tab-respaldos">
         <div class="two-col-grid">
           <!-- Columna 1: Copias de seguridad -->

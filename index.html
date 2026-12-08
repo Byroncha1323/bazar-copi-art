@@ -3,8 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bazar Copi Art | Papelería, Impresiones y Regalos</title>
-  <meta name="description" content="Bazar Copi Art: fotocopias, impresiones, emplasticado, tarjetas de presentación, artículos escolares, papelería y regalos. Pedidos por encargo vía WhatsApp." />
+  <title>Bazar Copi Art | Papelería, Impresiones y Regalos en San José</title>
+  <meta name="description" content="Bazar Copi Art en Asturias, San Juan, San José: fotocopias, impresiones, emplasticado, tarjetas de presentación, artículos escolares, papelería y regalos. Pedidos por encargo vía WhatsApp." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#633d52" />
+
+  <!-- Favicon e íconos -->
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+
+  <!-- Open Graph / Compartir en WhatsApp y redes -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_CR" />
+  <meta property="og:site_name" content="Bazar Copi Art" />
+  <meta property="og:title" content="Bazar Copi Art | Papelería, Impresiones y Regalos" />
+  <meta property="og:description" content="Fotocopias, impresiones, emplasticado, tarjetas de presentación y regalos en Asturias, San Juan, San José. Haz tu pedido por WhatsApp y retira sin filas." />
+  <meta property="og:image" content="/assets/og-copiart.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Bazar Copi Art - Papelería, Impresiones y Regalos" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Bazar Copi Art | Papelería, Impresiones y Regalos" />
+  <meta name="twitter:description" content="Fotocopias, impresiones, emplasticado, tarjetas de presentación y regalos en Asturias, San Juan, San José." />
+  <meta name="twitter:image" content="/assets/og-copiart.jpg" />
 
   <!-- Google Fonts: Cormorant Garamond (elegante) + Plus Jakarta Sans (limpia y legible) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -20,7 +43,7 @@
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="Inicio Bazar Copi Art">
-        <img src="assets/logo-copiart.jpg" alt="Logo de Bazar Copi Art" class="brand-logo" />
+        <img src="assets/logo-copiart-opt.jpg" alt="Logo de Bazar Copi Art" class="brand-logo" width="46" height="46" />
         <div class="brand-text">
           <span class="brand-name">Bazar Copi Art</span>
           <span class="brand-tagline">Papelería · Impresiones · Regalos</span>
@@ -41,7 +64,7 @@
           🔐 Mi Negocio
         </a>
         <a
-          href="https://wa.me/50664760290"
+          href="https://wa.me/50664760290?text=Hola%20Bazar%20Copi%20Art%2C%20me%20gustar%C3%ADa%20consultar%20por%20sus%20servicios%20y%20productos."
           target="_blank"
           rel="noopener noreferrer"
           class="btn btn-whatsapp btn-sm nav-cta"
@@ -84,7 +107,7 @@
 
           <div class="hero-actions">
             <a
-              href="https://wa.me/50664760290"
+              href="https://wa.me/50664760290?text=Hola%20Bazar%20Copi%20Art%2C%20quiero%20consultar%20disponibilidad%20y%20hacer%20un%20pedido."
               target="_blank"
               rel="noopener noreferrer"
               class="btn btn-whatsapp btn-lg"
@@ -114,7 +137,7 @@
         <div class="hero-visual">
           <div class="logo-showcase">
             <div class="watercolor-glow"></div>
-            <img src="assets/logo-copiart.jpg" alt="Bazar Copi Art Logo Oficial" class="hero-logo-img" />
+            <img src="assets/logo-copiart-opt.jpg" alt="Bazar Copi Art Logo Oficial" class="hero-logo-img" width="280" height="280" fetchpriority="high" />
           </div>
         </div>
       </div>
@@ -479,7 +502,7 @@
           <div class="chatbot-card" aria-label="Chat de preguntas frecuentes">
             <div class="chatbot-header">
               <div class="chatbot-agent">
-                <img src="assets/logo-copiart.jpg" alt="Asistente Bazar Copi Art" class="chatbot-avatar" />
+                <img src="assets/logo-copiart-opt.jpg" alt="Asistente Bazar Copi Art" class="chatbot-avatar" width="42" height="42" loading="lazy" />
                 <div>
                   <strong>Asistente Copi Art</strong>
                   <span class="chatbot-status">En línea · Te respondemos al instante</span>
@@ -568,15 +591,20 @@
             <h3>Prepara tu mensaje de pedido</h3>
             <p class="form-subtitle">Completa los datos, copiamos tu mensaje automáticamente y te llevamos directo al WhatsApp oficial de Bazar Copi Art para que solo lo pegues y envíes.</p>
 
-            <form id="whatsappOrderForm" class="order-form">
+            <form id="whatsappOrderForm" class="order-form" novalidate>
+              <div class="hp-field" aria-hidden="true">
+                <label for="orderWebsite">Sitio web (no llenar)</label>
+                <input type="text" id="orderWebsite" name="website" tabindex="-1" autocomplete="off" />
+              </div>
+
               <div class="form-group">
                 <label for="customerName">Tu nombre</label>
-                <input type="text" id="customerName" placeholder="Ej. María Pérez" required />
+                <input type="text" id="customerName" placeholder="Ej. María Pérez" minlength="2" maxlength="80" autocomplete="name" required />
               </div>
 
               <div class="form-group">
                 <label for="customerPhone">Tu WhatsApp / Teléfono</label>
-                <input type="tel" id="customerPhone" placeholder="Ej. 8888-8888" required />
+                <input type="tel" id="customerPhone" placeholder="Ej. 8888-8888" minlength="8" maxlength="20" autocomplete="tel" required />
               </div>
 
               <div class="form-group">
@@ -669,7 +697,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <img src="assets/logo-copiart.jpg" alt="Logo Bazar Copi Art" class="footer-logo" />
+        <img src="assets/logo-copiart-opt.jpg" alt="Logo Bazar Copi Art" class="footer-logo" width="44" height="44" loading="lazy" />
         <div>
           <strong>Bazar Copi Art</strong>
           <p>Asturias, San Juan, San José · Cercanía, inmediatez, calidad y gran variedad.</p>
@@ -683,8 +711,9 @@
         <a href="#contacto">Contacto</a>
         <a href="#ubicacion">Ubicación</a>
         <a href="admin.html">Entrar a Mi Negocio</a>
-        <button type="button" class="footer-legal-btn" id="openTermsBtn">Términos y Condiciones</button>
-        <button type="button" class="footer-legal-btn" id="openCookiesBtn">Privacidad y Cookies</button>
+        <a href="terminos.html">Términos y Condiciones</a>
+        <a href="privacidad.html">Política de Privacidad</a>
+        <button type="button" class="footer-legal-btn" id="openCookiesBtn">Preferencias de Cookies</button>
       </div>
 
       <p class="footer-copy">&copy; <span id="currentYear"></span> Bazar Copi Art. Todos los derechos reservados.</p>
@@ -743,16 +772,18 @@
 
   <!-- Botón flotante de WhatsApp -->
   <a
-    href="https://wa.me/50664760290"
+    href="https://wa.me/50664760290?text=Hola%20Bazar%20Copi%20Art%2C%20tengo%20una%20consulta%20o%20pedido."
     target="_blank"
     rel="noopener noreferrer"
     class="whatsapp-float"
+    id="whatsappFloatLink"
     aria-label="Chatear con Bazar Copi Art por WhatsApp"
     title="Escríbenos por WhatsApp"
   >
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.03 2a9.97 9.97 0 0 0-8.46 15.27L2 22l4.86-1.54A9.97 9.97 0 1 0 12.03 2Zm5.8 14.12c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.2-4.96-4.4-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.83 2.04.9 2.19.08.15.13.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.14 1.01 2.1 1.33 2.4 1.48.3.15.47.12.65-.08.17-.2.74-.86.94-1.16.2-.29.4-.24.67-.14.27.1 1.73.82 2.03.96.3.15.5.22.57.34.07.12.07.7-.17 1.38Z"/></svg>
   </a>
 
-  <script src="script.js"></script>
+  <script src="script.js" defer></script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

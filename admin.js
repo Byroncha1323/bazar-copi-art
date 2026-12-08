@@ -465,6 +465,7 @@ function renderAll() {
   renderInventory();
   renderCustomers();
   renderMachines();
+  renderCrises();
   renderBackupsAndStatus();
 }
 
@@ -1197,6 +1198,8 @@ function openModal(title, fieldsHTML, onSubmit, options = {}) {
         <button type="submit" class="btn btn-primary btn-sm">Guardar Cambios</button>
       </div>`;
   form.innerHTML = fieldsHTML + footerHTML;
+  const modalCard = el("editorModal")?.querySelector(".modal-card");
+  if (modalCard) modalCard.classList.toggle("modal-wide", Boolean(options.wide));
   modalSubmitHandler = onSubmit;
   el("modalCancelBtn")?.addEventListener("click", closeModal);
   el("editorModal").classList.add("open");
@@ -1204,6 +1207,7 @@ function openModal(title, fieldsHTML, onSubmit, options = {}) {
 
 function closeModal() {
   el("editorModal").classList.remove("open");
+  el("editorModal")?.querySelector(".modal-card")?.classList.remove("modal-wide");
   modalSubmitHandler = null;
 }
 
@@ -1771,5 +1775,516 @@ el("passwordForm")?.addEventListener("submit", async (e) => {
     }
   });
 })();
+
+// ================= FASE 5: CRISIS CRÍTICAS Y RETO MULTICANAL =================
+const CRISIS_META = {
+  video_viral: {
+    label: "Video viral contra la empresa",
+    defaultTitle: "Queja viralizada sobre servicio o entrega",
+    defaultSeverity: "Crítica",
+    buildResponses: (customerName) => {
+      const name = customerName || "cliente";
+      return {
+        whatsapp: `Hola ${name} 👋, te saludamos directamente desde Bazar Copi Art. Vimos tu comentario/video y lamentamos mucho la experiencia. Queremos resolverlo hoy mismo contigo de forma transparente. ¿Me confirmas cómo prefieres que lo solucionemos (entrega prioritaria o reintegro)?`,
+        email: `Asunto: Disculpa oficial y solución inmediata — Bazar Copi Art\n\nEstimado(a) ${name}:\n\nRecibe un cordial saludo de parte del equipo de Bazar Copi Art.\n\nLamentamos sinceramente el inconveniente ocurrido. Nuestro compromiso es brindar atención puntual, honesta y de calidad, por lo que ya revisamos tu caso internamente para corregirlo de inmediato.\n\nTe ofrecemos atención prioritaria hoy mismo o el reintegro correspondiente. Quedamos atentos por este medio o al WhatsApp +506 6476-0290.\n\nAtentamente,\nAdministración · Bazar Copi Art`,
+        social: `En Bazar Copi Art escuchamos con respeto cada comentario. Lamentamos la situación ocurrida en este caso; ya nos pusimos en contacto directo para darle solución inmediata y reforzar nuestros controles de calidad. Seguimos comprometidos con atenderles con cercanía y transparencia. 💛`,
+      };
+    },
+  },
+  assistant_response: {
+    label: "Respuesta inapropiada del asistente",
+    defaultTitle: "Respuesta confusa o inapropiada del asistente virtual",
+    defaultSeverity: "Alta",
+    buildResponses: (customerName) => {
+      const name = customerName || "cliente";
+      return {
+        whatsapp: `Hola ${name} 🙏, te atiende una persona del equipo de Bazar Copi Art. Te pedimos una disculpa sincera por la respuesta inadecuada o confusa de nuestro asistente automático. Ya lo corregimos y con todo gusto te ayudo personalmente con tu consulta o pedido.`,
+        email: `Asunto: Disculpa por respuesta automatizada y atención personal — Bazar Copi Art\n\nEstimado(a) ${name}:\n\nTe ofrecemos una disculpa sincera por la respuesta inapropiada generada por nuestro asistente virtual.\n\nEn Bazar Copi Art valoramos el trato respetuoso y claro; ya reportamos y ajustamos el comportamiento del asistente para que no vuelva a ocurrir. Nuestro equipo humano queda a tu disposición para atenderte directamente.\n\nCordialmente,\nEquipo de Atención · Bazar Copi Art`,
+        social: `¡Gracias por avisarnos! 🙏 Ya corregimos una respuesta automática imprecisa en nuestro asistente y nuestro equipo humano está atendiendo el caso personalmente. En Bazar Copi Art siempre priorizamos el respeto y la calidez.`,
+      };
+    },
+  },
+  data_breach: {
+    label: "Filtración de base de datos",
+    defaultTitle: "Alerta de seguridad o posible filtración de datos",
+    defaultSeverity: "Crítica",
+    buildResponses: (customerName) => {
+      const name = customerName || "cliente";
+      return {
+        whatsapp: `Hola ${name} 🔒, te escribimos desde el canal oficial de Bazar Copi Art (+506 6476-0290). Detectamos y contuvimos un incidente técnico en registros de contacto. Ya rotamos claves y bloqueamos accesos. Confirmamos que NO guardamos datos de tarjetas ni cuentas bancarias. Ante cualquier mensaje sospechoso, contáctanos solo por este número.`,
+        email: `Asunto: Aviso importante de seguridad y protección de datos — Bazar Copi Art\n\nEstimado(a) ${name}:\n\nEn Bazar Copi Art la seguridad de tu información es prioridad.\n\nTe informamos con total transparencia que detectamos y contuvimos de inmediato un incidente en registros de contacto:\n1. Revocamos sesiones y cambiamos todas las credenciales de acceso.\n2. Reforzamos la protección y monitoreo del sistema.\n3. Confirmamos que no almacenamos datos bancarios ni contraseñas de clientes.\n\nSi notas cualquier comunicación sospechosa, repórtala al +506 6476-0290.\n\nAtentamente,\nDirección · Bazar Copi Art`,
+        social: `Comunicado oficial 🔒: En Bazar Copi Art actuamos con total transparencia. Contuvimos de inmediato una incidencia técnica en registros de contacto, reforzamos nuestra seguridad y confirmamos que no almacenamos datos financieros. Nuestro único WhatsApp oficial es +506 6476-0290.`,
+      };
+    },
+  },
+  supplier_down: {
+    label: "Proveedor clave dejó de operar",
+    defaultTitle: "Afectación por cierre de proveedor clave",
+    defaultSeverity: "Alta",
+    buildResponses: (customerName) => {
+      const name = customerName || "cliente";
+      return {
+        whatsapp: `Hola ${name} ✨, te saludamos de Bazar Copi Art. Te informamos con transparencia que un proveedor externo dejó de operar, pero ya activamos un proveedor alterno para cumplir con tu pedido manteniendo la misma calidad. ¿Confirmamos tu entrega o prefieres evaluar otra opción disponible hoy?`,
+        email: `Asunto: Actualización oportuna sobre tu pedido — Bazar Copi Art\n\nEstimado(a) ${name}:\n\nTe escribimos para informarte de manera transparente que uno de nuestros proveedores clave dejó de operar de forma imprevista.\n\nPara respaldar tu pedido sin afectar la calidad, ya activamos un proveedor alterno certificado. Si hubiera algún ajuste menor en el tiempo de entrega, puedes elegir mantener tu pedido, cambiarlo por otro artículo disponible o solicitar el reintegro total.\n\nAgradecemos tu confianza.\n\nAtentamente,\nBazar Copi Art`,
+        social: `Aviso a nuestra comunidad 🙌: Ante el cierre imprevisto de un proveedor externo, en Bazar Copi Art ya activamos proveedores alternos para seguir cumpliendo con la misma calidad en papelería, impresiones y regalos. Si tienes un pedido activo, te contactamos directamente.`,
+      };
+    },
+  },
+  other: {
+    label: "Otra queja o incidencia",
+    defaultTitle: "Queja o incidencia de servicio",
+    defaultSeverity: "Media",
+    buildResponses: (customerName) => {
+      const name = customerName || "cliente";
+      return {
+        whatsapp: `Hola ${name} 👋, gracias por comunicarte con Bazar Copi Art. Lamentamos el inconveniente que nos reportas; ya estamos revisando tu caso para darte una solución clara hoy mismo.`,
+        email: `Asunto: Seguimiento a tu reporte — Bazar Copi Art\n\nEstimado(a) ${name}:\n\nAgradecemos que nos hayas compartido tu observación. En Bazar Copi Art trabajamos por mejorar cada día y ya estamos atendiendo tu solicitud para darte una respuesta satisfactoria.\n\nAtentamente,\nBazar Copi Art`,
+        social: `Gracias por escribirnos. En Bazar Copi Art valoramos cada opinión y ya estamos dando seguimiento directo para resolver tu caso de la mejor manera. 💛`,
+      };
+    },
+  },
+};
+
+function getCrisisSeverityBadge(severity) {
+  if (severity === "Crítica") return "badge-danger";
+  if (severity === "Alta") return "badge-warn";
+  return "badge-plum";
+}
+
+function getCrisisStatusBadge(status) {
+  if (status === "Resuelta" || status === "Cerrada") return "badge-ok";
+  if (status === "En Respuesta") return "badge-warn";
+  return "badge-danger";
+}
+
+function countChannelsSent(c) {
+  const s = c?.channelsSent || {};
+  return (s.whatsapp ? 1 : 0) + (s.email ? 1 : 0) + (s.social ? 1 : 0);
+}
+
+async function copyCrisisText(text, label) {
+  if (!text) {
+    showToast(`No hay texto escrito para ${label}.`);
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast(`Respuesta de ${label} copiada al portapapeles.`);
+  } catch {
+    showToast("No se pudo copiar automáticamente; edita y copia manualmente.");
+  }
+}
+
+function renderCrises() {
+  const listEl = el("crisisList");
+  const kpiEl = el("crisisKpiGrid");
+  if (!listEl || !kpiEl) return;
+
+  const allCrises = dbState.crises || [];
+  const openCount = allCrises.filter((c) => c.status === "Abierta" || c.status === "En Respuesta").length;
+  const resolvedCount = allCrises.filter((c) => c.status === "Resuelta" || c.status === "Cerrada").length;
+  const fullMultichannelCount = allCrises.filter((c) => countChannelsSent(c) === 3).length;
+
+  kpiEl.innerHTML = `
+    <div class="stat-card">
+      <div class="stat-label">Casos / Quejas Fase 5</div>
+      <div class="stat-value">${allCrises.length}</div>
+      <div class="stat-note">4 escenarios críticos cubiertos</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Activas / En Respuesta</div>
+      <div class="stat-value">${openCount}</div>
+      <div class="stat-note">Requieren seguimiento</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Resueltas / Cerradas</div>
+      <div class="stat-value">${resolvedCount}</div>
+      <div class="stat-note">Casos atendidos</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Reto Multicanal (3/3)</div>
+      <div class="stat-value">${fullMultichannelCount}</div>
+      <div class="stat-note">WhatsApp + Correo + Redes</div>
+    </div>
+  `;
+
+  const search = (el("crisisSearchInput")?.value || "").trim().toLowerCase();
+  const typeFilter = el("crisisTypeFilter")?.value || "all";
+  const statusFilter = el("crisisStatusFilter")?.value || "all";
+
+  const filtered = allCrises.filter((c) => {
+    const matchType = typeFilter === "all" || c.crisisType === typeFilter;
+    const matchStatus = statusFilter === "all" || c.status === statusFilter;
+    const hay = `${c.id} ${c.title} ${c.crisisLabel} ${c.customerName} ${c.description}`.toLowerCase();
+    const matchSearch = !search || hay.includes(search);
+    return matchType && matchStatus && matchSearch;
+  });
+
+  if (filtered.length === 0) {
+    listEl.innerHTML = `<div class="guide-step">No hay quejas o crisis que coincidan con el filtro actual. Usa <strong>+ Nueva Queja / Crisis</strong> arriba para crear una.</div>`;
+    return;
+  }
+
+  listEl.innerHTML = filtered
+    .map((c) => {
+      const sentCount = countChannelsSent(c);
+      const cleanPhone = String(c.phone || "").replace(/\D/g, "");
+      const waMsg = c.responses?.whatsapp || "";
+      const emailBody = c.responses?.email || "";
+      const socialMsg = c.responses?.social || "";
+
+      const waUrl = cleanPhone
+        ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(waMsg)}`
+        : "";
+      const emailSubjectMatch = emailBody.match(/^Asunto:\s*(.+)$/im);
+      const emailSubject = emailSubjectMatch ? emailSubjectMatch[1].trim() : `Seguimiento ${c.id} - Bazar Copi Art`;
+      const mailtoUrl = c.email
+        ? `mailto:${encodeURIComponent(c.email)}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`
+        : "";
+
+      return `
+        <article class="crisis-case-card" data-crisis-id="${escapeHTML(c.id)}">
+          <div class="crisis-case-head">
+            <div>
+              <div class="crisis-case-meta">
+                <strong>${escapeHTML(c.id)}</strong>
+                <span class="badge ${getCrisisSeverityBadge(c.severity)}">${escapeHTML(c.severity)}</span>
+                <span class="badge ${getCrisisStatusBadge(c.status)}">${escapeHTML(c.status)}</span>
+                <span class="badge badge-plum">${escapeHTML(c.crisisLabel || "Crisis")}</span>
+                <span class="badge ${sentCount === 3 ? "badge-ok" : "badge-warn"}">Canales: ${sentCount}/3</span>
+              </div>
+              <h4 class="crisis-case-title">${escapeHTML(c.title)}</h4>
+              <div class="crisis-case-meta">
+                <span>👤 ${escapeHTML(c.customerName)}</span>
+                ${c.phone ? `<span>📱 ${escapeHTML(c.phone)}</span>` : ""}
+                ${c.email ? `<span>✉️ ${escapeHTML(c.email)}</span>` : ""}
+                <span>📍 Origen: ${escapeHTML(c.originChannel || "WhatsApp")}</span>
+              </div>
+            </div>
+            <div class="toolbar">
+              <button type="button" class="btn btn-primary btn-xs js-edit-crisis">✏️ Editar / Responder 3 Canales</button>
+              ${
+                c.status !== "Resuelta"
+                  ? `<button type="button" class="btn btn-outline btn-xs js-resolve-crisis">✅ Marcar Resuelta</button>`
+                  : ""
+              }
+              <button type="button" class="btn btn-outline btn-xs js-delete-crisis" title="Eliminar caso">🗑️</button>
+            </div>
+          </div>
+
+          <div class="crisis-case-desc">${escapeHTML(c.description || "Sin descripción adicional.")}</div>
+
+          <div class="crisis-channels-grid">
+            <div class="crisis-channel-box">
+              <div class="crisis-channel-head">
+                <strong>💬 1. WhatsApp</strong>
+                <span class="badge ${c.channelsSent?.whatsapp ? "badge-ok" : "badge-warn"}">${
+                  c.channelsSent?.whatsapp ? "Respondido" : "Pendiente"
+                }</span>
+              </div>
+              <span class="crisis-channel-tone">Tono: Cercano, directo y resolutivo</span>
+              <div class="crisis-channel-preview">${escapeHTML(waMsg || "Sin borrador aún.")}</div>
+              <div class="crisis-channel-actions">
+                <button type="button" class="btn btn-outline btn-xs js-copy-channel" data-channel="whatsapp">📋 Copiar</button>
+                ${
+                  waUrl
+                    ? `<a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-xs js-mark-channel" data-channel="whatsapp">📲 Enviar WhatsApp</a>`
+                    : ""
+                }
+              </div>
+            </div>
+
+            <div class="crisis-channel-box">
+              <div class="crisis-channel-head">
+                <strong>📧 2. Correo Electrónico</strong>
+                <span class="badge ${c.channelsSent?.email ? "badge-ok" : "badge-warn"}">${
+                  c.channelsSent?.email ? "Respondido" : "Pendiente"
+                }</span>
+              </div>
+              <span class="crisis-channel-tone">Tono: Formal, institucional y estructurado</span>
+              <div class="crisis-channel-preview">${escapeHTML(emailBody || "Sin borrador aún.")}</div>
+              <div class="crisis-channel-actions">
+                <button type="button" class="btn btn-outline btn-xs js-copy-channel" data-channel="email">📋 Copiar</button>
+                ${
+                  mailtoUrl
+                    ? `<a href="${mailtoUrl}" class="btn btn-outline btn-xs js-mark-channel" data-channel="email">✉️ Abrir Correo</a>`
+                    : ""
+                }
+              </div>
+            </div>
+
+            <div class="crisis-channel-box">
+              <div class="crisis-channel-head">
+                <strong>📣 3. Redes Sociales</strong>
+                <span class="badge ${c.channelsSent?.social ? "badge-ok" : "badge-warn"}">${
+                  c.channelsSent?.social ? "Respondido" : "Pendiente"
+                }</span>
+              </div>
+              <span class="crisis-channel-tone">Tono: Público, transparente y coherente</span>
+              <div class="crisis-channel-preview">${escapeHTML(socialMsg || "Sin borrador aún.")}</div>
+              <div class="crisis-channel-actions">
+                <button type="button" class="btn btn-outline btn-xs js-copy-channel" data-channel="social">📋 Copiar</button>
+                <button type="button" class="btn btn-outline btn-xs js-mark-channel" data-channel="social">${
+                  c.channelsSent?.social ? "✅ Publicado" : "✓ Marcar Publicado"
+                }</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    })
+    .join("");
+}
+
+function openCrisisModal(existing = null, presetScenario = null) {
+  const scenarioKey = existing?.crisisType || presetScenario || "video_viral";
+  const meta = CRISIS_META[scenarioKey] || CRISIS_META.other;
+  const defaultDrafts = meta.buildResponses(existing?.customerName || "");
+
+  const c = existing || {
+    id: "",
+    crisisType: scenarioKey,
+    title: meta.defaultTitle,
+    customerName: "",
+    phone: "",
+    email: "",
+    originChannel: "WhatsApp",
+    severity: meta.defaultSeverity,
+    status: "Abierta",
+    description: "",
+    responses: defaultDrafts,
+    channelsSent: { whatsapp: false, email: false, social: false },
+  };
+
+  const fieldsHTML = `
+    <div class="form-group">
+      <label for="fCrisisType">Escenario de Crisis (Fase 5)</label>
+      <select id="fCrisisType" name="crisisType">
+        <option value="video_viral" ${c.crisisType === "video_viral" ? "selected" : ""}>1. Video viral contra la empresa</option>
+        <option value="assistant_response" ${c.crisisType === "assistant_response" ? "selected" : ""}>2. Respuesta inapropiada del asistente</option>
+        <option value="data_breach" ${c.crisisType === "data_breach" ? "selected" : ""}>3. Filtración de base de datos</option>
+        <option value="supplier_down" ${c.crisisType === "supplier_down" ? "selected" : ""}>4. Proveedor clave dejó de operar</option>
+        <option value="other" ${c.crisisType === "other" ? "selected" : ""}>Otra queja o incidencia</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="fCrisisSeverity">Severidad</label>
+      <select id="fCrisisSeverity" name="severity">
+        <option value="Crítica" ${c.severity === "Crítica" ? "selected" : ""}>Crítica</option>
+        <option value="Alta" ${c.severity === "Alta" ? "selected" : ""}>Alta</option>
+        <option value="Media" ${c.severity === "Media" ? "selected" : ""}>Media</option>
+      </select>
+    </div>
+    <div class="form-group full-span">
+      <label for="fCrisisTitle">Título de la Queja o Caso</label>
+      <input type="text" id="fCrisisTitle" name="title" value="${escapeHTML(c.title)}" required />
+    </div>
+    <div class="form-group">
+      <label for="fCrisisCustomer">Cliente / Reportante</label>
+      <input type="text" id="fCrisisCustomer" name="customerName" value="${escapeHTML(c.customerName)}" placeholder="Ej. María Pérez" required />
+    </div>
+    <div class="form-group">
+      <label for="fCrisisOrigin">Canal de Origen</label>
+      <select id="fCrisisOrigin" name="originChannel">
+        <option value="WhatsApp" ${c.originChannel === "WhatsApp" ? "selected" : ""}>WhatsApp</option>
+        <option value="Correo Electrónico" ${c.originChannel === "Correo Electrónico" ? "selected" : ""}>Correo Electrónico</option>
+        <option value="Redes Sociales" ${c.originChannel === "Redes Sociales" ? "selected" : ""}>Redes Sociales</option>
+        <option value="Presencial" ${c.originChannel === "Presencial" ? "selected" : ""}>Presencial</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="fCrisisPhone">Teléfono / WhatsApp</label>
+      <input type="text" id="fCrisisPhone" name="phone" value="${escapeHTML(c.phone)}" placeholder="Ej. 50688887777" />
+    </div>
+    <div class="form-group">
+      <label for="fCrisisEmail">Correo Electrónico</label>
+      <input type="email" id="fCrisisEmail" name="email" value="${escapeHTML(c.email)}" placeholder="cliente@correo.com" />
+    </div>
+    <div class="form-group">
+      <label for="fCrisisStatus">Estado del Caso</label>
+      <select id="fCrisisStatus" name="status">
+        <option value="Abierta" ${c.status === "Abierta" ? "selected" : ""}>Abierta</option>
+        <option value="En Respuesta" ${c.status === "En Respuesta" ? "selected" : ""}>En Respuesta</option>
+        <option value="Resuelta" ${c.status === "Resuelta" ? "selected" : ""}>Resuelta</option>
+        <option value="Cerrada" ${c.status === "Cerrada" ? "selected" : ""}>Cerrada</option>
+      </select>
+    </div>
+    <div class="form-group full-span">
+      <label for="fCrisisDesc">Descripción de la Queja / Incidente</label>
+      <textarea id="fCrisisDesc" name="description" rows="2" placeholder="Describe qué pasó y qué solicita el cliente...">${escapeHTML(c.description)}</textarea>
+    </div>
+    <div class="form-group full-span" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <strong>🎯 Estrategia Multicanal: 3 Versiones con Coherencia de Marca</strong>
+      <button type="button" class="btn btn-outline btn-xs" id="generateTemplatesBtn">✨ Generar 3 Respuestas Adaptadas</button>
+    </div>
+    <div class="form-group full-span">
+      <label for="fRespWa">💬 1. Respuesta para WhatsApp (tono cercano y resolutivo)</label>
+      <textarea id="fRespWa" name="respWhatsapp" rows="3">${escapeHTML(c.responses?.whatsapp || "")}</textarea>
+      <label style="display:flex;align-items:center;gap:6px;margin-top:4px;font-weight:500;">
+        <input type="checkbox" name="sentWhatsapp" ${c.channelsSent?.whatsapp ? "checked" : ""} /> Marcar respondido por WhatsApp
+      </label>
+    </div>
+    <div class="form-group full-span">
+      <label for="fRespEmail">📧 2. Respuesta para Correo Electrónico (tono formal e institucional)</label>
+      <textarea id="fRespEmail" name="respEmail" rows="5">${escapeHTML(c.responses?.email || "")}</textarea>
+      <label style="display:flex;align-items:center;gap:6px;margin-top:4px;font-weight:500;">
+        <input type="checkbox" name="sentEmail" ${c.channelsSent?.email ? "checked" : ""} /> Marcar respondido por Correo
+      </label>
+    </div>
+    <div class="form-group full-span">
+      <label for="fRespSocial">📣 3. Respuesta para Redes Sociales (tono público, transparente y breve)</label>
+      <textarea id="fRespSocial" name="respSocial" rows="3">${escapeHTML(c.responses?.social || "")}</textarea>
+      <label style="display:flex;align-items:center;gap:6px;margin-top:4px;font-weight:500;">
+        <input type="checkbox" name="sentSocial" ${c.channelsSent?.social ? "checked" : ""} /> Marcar publicado en Redes Sociales
+      </label>
+    </div>
+  `;
+
+  openModal(
+    existing ? `Fase 5 · Caso ${existing.id}` : "Fase 5 · Nueva Queja / Crisis Multicanal",
+    fieldsHTML,
+    async (fd) => {
+      try {
+        const updated = await apiFetch("/api/db", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "upsert_crisis",
+            crisis: {
+              id: existing?.id || "",
+              crisisType: fd.get("crisisType"),
+              title: fd.get("title"),
+              customerName: fd.get("customerName"),
+              phone: fd.get("phone"),
+              email: fd.get("email"),
+              originChannel: fd.get("originChannel"),
+              severity: fd.get("severity"),
+              status: fd.get("status"),
+              description: fd.get("description"),
+              responses: {
+                whatsapp: fd.get("respWhatsapp"),
+                email: fd.get("respEmail"),
+                social: fd.get("respSocial"),
+              },
+              channelsSent: {
+                whatsapp: fd.get("sentWhatsapp") === "on",
+                email: fd.get("sentEmail") === "on",
+                social: fd.get("sentSocial") === "on",
+              },
+            },
+          }),
+        });
+        applyServerDb(updated);
+        closeModal();
+        showToast("Caso de Fase 5 guardado correctamente.");
+      } catch (err) {
+        showToast(err.message);
+      }
+    },
+    { wide: true }
+  );
+
+  el("generateTemplatesBtn")?.addEventListener("click", () => {
+    const selectedType = el("fCrisisType")?.value || "other";
+    const customer = el("fCrisisCustomer")?.value.trim() || "";
+    const m = CRISIS_META[selectedType] || CRISIS_META.other;
+    const generated = m.buildResponses(customer);
+    if (el("fRespWa")) el("fRespWa").value = generated.whatsapp;
+    if (el("fRespEmail")) el("fRespEmail").value = generated.email;
+    if (el("fRespSocial")) el("fRespSocial").value = generated.social;
+    showToast("3 respuestas generadas con coherencia de marca.");
+  });
+}
+
+el("newCrisisBtn")?.addEventListener("click", () => openCrisisModal(null, "video_viral"));
+document.querySelectorAll(".js-create-from-scenario").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    openCrisisModal(null, btn.dataset.scenario || "video_viral");
+  });
+});
+
+el("crisisSearchInput")?.addEventListener("input", renderCrises);
+el("crisisTypeFilter")?.addEventListener("change", renderCrises);
+el("crisisStatusFilter")?.addEventListener("change", renderCrises);
+
+el("crisisList")?.addEventListener("click", async (e) => {
+  const card = e.target.closest(".crisis-case-card");
+  if (!card) return;
+  const id = card.dataset.crisisId;
+  const target = (dbState?.crises || []).find((c) => c.id === id);
+  if (!target) return;
+
+  if (e.target.closest(".js-edit-crisis")) {
+    openCrisisModal(target);
+    return;
+  }
+
+  const copyBtn = e.target.closest(".js-copy-channel");
+  if (copyBtn) {
+    const ch = copyBtn.dataset.channel;
+    const labels = { whatsapp: "WhatsApp", email: "Correo Electrónico", social: "Redes Sociales" };
+    await copyCrisisText(target.responses?.[ch] || "", labels[ch] || ch);
+    return;
+  }
+
+  const markBtn = e.target.closest(".js-mark-channel");
+  if (markBtn) {
+    const ch = markBtn.dataset.channel;
+    const nextSent = { ...(target.channelsSent || {}), [ch]: true };
+    const allThree = nextSent.whatsapp && nextSent.email && nextSent.social;
+    try {
+      const updated = await apiFetch("/api/db", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "upsert_crisis",
+          crisis: {
+            ...target,
+            status: target.status === "Abierta" ? "En Respuesta" : allThree && target.status === "En Respuesta" ? "Resuelta" : target.status,
+            channelsSent: nextSent,
+          },
+        }),
+      });
+      applyServerDb(updated);
+      showToast("Canal marcado como respondido.");
+    } catch (err) {
+      showToast(err.message);
+    }
+    return;
+  }
+
+  if (e.target.closest(".js-resolve-crisis")) {
+    try {
+      const updated = await apiFetch("/api/db", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "upsert_crisis",
+          crisis: { ...target, status: "Resuelta" },
+        }),
+      });
+      applyServerDb(updated);
+      showToast(`Caso ${target.id} marcado como Resuelto.`);
+    } catch (err) {
+      showToast(err.message);
+    }
+    return;
+  }
+
+  if (e.target.closest(".js-delete-crisis")) {
+    if (!confirm(`¿Eliminar el caso ${target.id} (${target.title})?`)) return;
+    try {
+      const updated = await apiFetch("/api/db", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "delete_crisis", id }),
+      });
+      applyServerDb(updated);
+      showToast("Caso eliminado.");
+    } catch (err) {
+      showToast(err.message);
+    }
+  }
+});
 
 checkInitialAuth();

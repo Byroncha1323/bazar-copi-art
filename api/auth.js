@@ -93,6 +93,18 @@ export async function POST(request) {
 
 export async function PUT(request) {
   try {
+    const ip = getClientIp(request);
+    const rate = checkRateLimit("auth_update", ip, 10, 5 * 60_000);
+    if (!rate.allowed) {
+      return Response.json(
+        {
+          ok: false,
+          error: `Demasiados intentos. Espera ${rate.retryAfterSec} segundos antes de volver a intentar.`,
+        },
+        { status: 429 }
+      );
+    }
+
     const session = await requireAdmin(request);
     if (!session.ok) {
       return Response.json({ ok: false, error: "No autorizado." }, { status: 401 });

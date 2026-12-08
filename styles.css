@@ -21,8 +21,8 @@
   /* 10% Acento */
   --accent-gold: #c5a059;
   --accent-gold-dark: #ab863f;
-  --whatsapp: #1da851;
-  --whatsapp-dark: #168a41;
+  --whatsapp: #15803d;
+  --whatsapp-dark: #166534;
 
   /* Tipografía y bordes */
   --text-main: #2d2329;
@@ -1671,4 +1671,73 @@ ul {
     bottom: 86px;
     width: auto;
   }
+}
+
+/* Campo honeypot antispam oculto visualmente */
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+input[aria-invalid="true"],
+textarea[aria-invalid="true"],
+select[aria-invalid="true"] {
+  border-color: #b91c1c;
+  box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.12);
+}
+
+/* Páginas dedicadas de Privacidad, Términos y 404 */
+.legal-page-container {
+  max-width: 820px;
+}
+
+.legal-page-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: clamp(24px, 4vw, 44px);
+  box-shadow: var(--shadow-sm);
+}
+
+.legal-page-card h1 {
+  margin-top: 8px;
+  margin-bottom: 10px;
+}
+
+.legal-updated {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  margin-bottom: 24px;
+}
+
+.legal-page-card .legal-block {
+  margin-bottom: 22px;
+}
+
+.legal-page-card .legal-block h2 {
+  font-size: 1.35rem;
+  color: var(--brand-plum);
+  margin-bottom: 8px;
+}
+
+.legal-page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.not-found-card {
+  text-align: center;
+  padding-block: 48px;
+}
+
+.not-found-actions {
+  justify-content: center;
+  margin-top: 24px;
 }
