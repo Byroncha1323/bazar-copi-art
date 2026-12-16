@@ -1,0 +1,16 @@
+{
+  "name": "Bazar Copi Art — Papelería, Impresiones y Regalos",
+  "short_name": "Bazar Copi Art",
+  "description": "Fotocopias, impresiones, emplasticado, tarjetas de presentación, artículos escolares, papelería y regalos en Asturias, San Juan, San José, Costa Rica.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fcfbf9",
+  "theme_color": "#633d52",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "400x400",
+      "type": "image/png"
+    }
+  ]
+}

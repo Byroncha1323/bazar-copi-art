@@ -3,14 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Sitio web oficial y Webhook de WhatsApp Cloud API para Bazar Copi Art",
-  "scripts": {
-    "start": "node server.mjs"
-  },
-  "dependencies": {
-    "@vercel/functions": "^3.10.0"
-  },
+  "description": "Sitio web oficial, sistema de pedidos por WhatsApp, CRM administrativo interno y Webhook de WhatsApp Cloud API para Bazar Copi Art",
   "engines": {
-    "node": ">=22"
+    "node": ">=20"
   }
 }

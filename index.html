@@ -3,31 +3,74 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bazar Copi Art | Papelería, Impresiones y Regalos en San José</title>
-  <meta name="description" content="Bazar Copi Art en Asturias, San Juan, San José: fotocopias, impresiones, emplasticado, tarjetas de presentación, artículos escolares, papelería y regalos. Pedidos por encargo vía WhatsApp." />
+  <title>BAZAR COPI ART | Papelería • Impresiones • Regalos — San José</title>
+  <meta name="description" content="Bazar Copi Art en Asturias, San Juan, San José: fotocopias, impresiones, emplasticado, tarjetas de presentación, folletos docentes, papelería y regalos. Pedidos por encargo vía WhatsApp y retiro sin filas." />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#633d52" />
+  <link rel="canonical" href="https://bazar-copi-art.vercel.app/" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
+  <link rel="manifest" href="site.webmanifest" />
 
-  <!-- Favicon e íconos -->
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
-
-  <!-- Open Graph / Compartir en WhatsApp y redes -->
+  <meta property="og:title" content="BAZAR COPI ART | Papelería • Impresiones • Regalos — San José" />
+  <meta property="og:description" content="Fotocopias, impresiones, emplasticado, tarjetas de presentación, papelería y regalos en Asturias, San Juan, San José. Haz tu pedido por WhatsApp y retira sin filas." />
   <meta property="og:type" content="website" />
-  <meta property="og:locale" content="es_CR" />
-  <meta property="og:site_name" content="Bazar Copi Art" />
-  <meta property="og:title" content="Bazar Copi Art | Papelería, Impresiones y Regalos" />
-  <meta property="og:description" content="Fotocopias, impresiones, emplasticado, tarjetas de presentación y regalos en Asturias, San Juan, San José. Haz tu pedido por WhatsApp y retira sin filas." />
-  <meta property="og:image" content="/assets/og-copiart.jpg" />
+  <meta property="og:url" content="https://bazar-copi-art.vercel.app/" />
+  <meta property="og:image" content="/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Bazar Copi Art - Papelería, Impresiones y Regalos" />
+  <meta property="og:image:alt" content="Bazar Copi Art — Papelería, Impresiones y Regalos" />
+  <meta property="og:locale" content="es_CR" />
 
-  <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Bazar Copi Art | Papelería, Impresiones y Regalos" />
-  <meta name="twitter:description" content="Fotocopias, impresiones, emplasticado, tarjetas de presentación y regalos en Asturias, San Juan, San José." />
-  <meta name="twitter:image" content="/assets/og-copiart.jpg" />
+  <meta name="twitter:title" content="BAZAR COPI ART | Papelería • Impresiones • Regalos — San José" />
+  <meta name="twitter:description" content="Fotocopias, impresiones, emplasticado, tarjetas de presentación, papelería y regalos en Asturias, San Juan, San José." />
+  <meta name="twitter:image" content="/og-image.jpg" />
+
+  <script>
+    if (window.location.protocol === "http:" && !["localhost", "127.0.0.1"].includes(window.location.hostname)) {
+      window.location.replace("https:" + window.location.href.slice(5));
+    }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "Bazar Copi Art",
+    "description": "Centro de fotocopiado, impresiones, emplasticado, tarjetas de presentación, papelería escolar/oficina y artículos de regalo en Asturias, San Juan, San José, Costa Rica.",
+    "url": "https://bazar-copi-art.vercel.app/",
+    "logo": "https://bazar-copi-art.vercel.app/logo.png",
+    "image": "https://bazar-copi-art.vercel.app/og-image.jpg",
+    "telephone": "+50664760290",
+    "priceRange": "₡20 - ₡8000",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Asturias, San Juan",
+      "addressLocality": "San José",
+      "addressCountry": "CR"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 9.9671857,
+      "longitude": -84.0610105
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "06:30",
+        "closes": "16:30"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Saturday"],
+        "opens": "09:00",
+        "closes": "13:00"
+      }
+    ]
+  }
+  </script>
 
   <!-- Google Fonts: Cormorant Garamond (elegante) + Plus Jakarta Sans (limpia y legible) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -43,26 +86,23 @@
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="Inicio Bazar Copi Art">
-        <img src="assets/logo-copiart-opt.jpg" alt="Logo de Bazar Copi Art" class="brand-logo" width="46" height="46" />
+        <img src="logo.png" alt="Logo de Bazar Copi Art" width="48" height="48" decoding="async" class="brand-logo" />
         <div class="brand-text">
-          <span class="brand-name">Bazar Copi Art</span>
+          <span class="brand-name">BAZAR COPI ART</span>
           <span class="brand-tagline">Papelería · Impresiones · Regalos</span>
         </div>
       </a>
 
       <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
         <a href="#nosotros" class="nav-link">Nosotros</a>
-        <a href="#servicios" class="nav-link">Precios</a>
+        <a href="#servicios" class="nav-link">Servicios</a>
         <a href="#calidad" class="nav-link">Calidad</a>
-        <a href="#preguntas" class="nav-link">Preguntas</a>
+        <a href="#preguntas" class="nav-link">Asistente</a>
         <a href="#contacto" class="nav-link">Contacto</a>
         <a href="#ubicacion" class="nav-link">Ubicación</a>
         <button type="button" class="btn btn-outline btn-sm nav-a11y-btn" id="a11yFontToggle" aria-pressed="false" title="Aumentar o reducir tamaño de letra">
           Aa+
         </button>
-        <a href="admin.html" class="btn btn-outline btn-sm nav-admin-btn">
-          🔐 Mi Negocio
-        </a>
         <a
           href="https://wa.me/50664760290?text=Hola%20Bazar%20Copi%20Art%2C%20me%20gustar%C3%ADa%20consultar%20por%20sus%20servicios%20y%20productos."
           target="_blank"
@@ -72,6 +112,10 @@
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.03 2a9.97 9.97 0 0 0-8.46 15.27L2 22l4.86-1.54A9.97 9.97 0 1 0 12.03 2Zm5.8 14.12c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.2-4.96-4.4-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.83 2.04.9 2.19.08.15.13.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.14 1.01 2.1 1.33 2.4 1.48.3.15.47.12.65-.08.17-.2.74-.86.94-1.16.2-.29.4-.24.67-.14.27.1 1.73.82 2.03.96.3.15.5.22.57.34.07.12.07.7-.17 1.38Z"/></svg>
           WhatsApp
         </a>
+        <button type="button" class="btn btn-admin btn-sm" id="openAdminBtn" aria-label="Acceso de Administración">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1a5 5 0 0 0-5 5v3H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V11a2 2 0 0 0-2-2h-2V6a5 5 0 0 0-5-5Zm-3 8V6a3 3 0 1 1 6 0v3H9Zm3 4a2 2 0 0 1 1 3.73V19a1 1 0 1 1-2 0v-2.27A2 2 0 0 1 12 13Z"/></svg>
+          Admin
+        </button>
       </nav>
 
       <button
@@ -101,8 +145,8 @@
           <h1>Todo lo que necesitas en papelería, impresiones y regalos, <span>en un mismo lugar.</span></h1>
 
           <p class="hero-lead">
-            En <strong>Bazar Copi Art</strong> combinamos cercanía, inmediatez y calidad a precios competitivos.
-            Realiza tu pedido por encargo desde la comodidad de tu casa u oficina y retira únicamente cuando esté listo.
+            En <strong>Bazar Copi Art</strong> combinamos cercanía, inmediatez y calidad a precios accesibles desde ₡20.
+            Envía tus archivos o realiza tu pedido por encargo en nuestro asistente virtual y pasa a retirar sin filas en Asturias, San Juan, San José.
           </p>
 
           <div class="hero-actions">
@@ -115,7 +159,7 @@
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.03 2a9.97 9.97 0 0 0-8.46 15.27L2 22l4.86-1.54A9.97 9.97 0 1 0 12.03 2Zm5.8 14.12c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.2-4.96-4.4-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.83 2.04.9 2.19.08.15.13.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.14 1.01 2.1 1.33 2.4 1.48.3.15.47.12.65-.08.17-.2.74-.86.94-1.16.2-.29.4-.24.67-.14.27.1 1.73.82 2.03.96.3.15.5.22.57.34.07.12.07.7-.17 1.38Z"/></svg>
               Pedir por WhatsApp
             </a>
-            <a href="#servicios" class="btn btn-outline btn-lg">Ver precios y servicios</a>
+            <a href="#servicios" class="btn btn-outline btn-lg">Ver servicios y precios</a>
           </div>
 
           <div class="hero-highlights">
@@ -128,8 +172,8 @@
               <span class="highlight-desc">SINPE Móvil y Efectivo</span>
             </div>
             <div class="highlight-item">
-              <span class="highlight-title">Pedidos por encargo</span>
-              <span class="highlight-desc">Sin filas, retira cuando esté listo</span>
+              <span class="highlight-title">Retiro sin filas</span>
+              <span class="highlight-desc">Asturias, San Juan · Encargos listos</span>
             </div>
           </div>
         </div>
@@ -137,7 +181,7 @@
         <div class="hero-visual">
           <div class="logo-showcase">
             <div class="watercolor-glow"></div>
-            <img src="assets/logo-copiart-opt.jpg" alt="Bazar Copi Art Logo Oficial" class="hero-logo-img" width="280" height="280" fetchpriority="high" />
+            <img src="logo.png" alt="Bazar Copi Art Logo Oficial" width="400" height="400" fetchpriority="high" decoding="async" class="hero-logo-img" />
           </div>
         </div>
       </div>
@@ -151,7 +195,7 @@
           <h2>Nacimos para estar cerca de ti</h2>
           <p>
             Detectamos que no existía un servicio completo de papelería y copiado a menos de un kilómetro a la redonda.
-            Por eso creamos <strong>Bazar Copi Art</strong>: para facilitar el acceso a artículos escolares, de oficina y detalles especiales sin que tengas que ir lejos.
+            Por eso creamos <strong>Bazar Copi Art</strong>: para facilitar el acceso a impresiones nítidas, artículos escolares, de oficina y detalles especiales sin que tengas que ir lejos.
           </p>
         </div>
 
@@ -164,51 +208,51 @@
           <article class="pillar-card">
             <div class="pillar-icon">✨</div>
             <h3>Calidad Garantizada</h3>
-            <p>Cuidamos cada impresión, copia y artículo personalizado para entregarte exactamente lo que solicitaste.</p>
+            <p>Cuidamos cada impresión, copia, emplasticado y artículo personalizado para entregarte exactamente lo que solicitaste.</p>
           </article>
           <article class="pillar-card">
             <div class="pillar-icon">🏷️</div>
             <h3>Precios Competitivos</h3>
-            <p>Tarifas accesibles y claras desde ₡20, con descuentos especiales para docentes en folletos.</p>
+            <p>Tarifas accesibles y claras desde ₡20, con precios especiales para docentes en folletos y guías de estudio.</p>
           </article>
           <article class="pillar-card">
             <div class="pillar-icon">🛍️</div>
             <h3>Todo en un Mismo Lugar</h3>
-            <p>Desde copias de cédula y tarjetas de presentación hasta tazas, peluches y papelería personalizada.</p>
+            <p>Desde copias de cédula y tarjetas de presentación hasta stickers, tazas, peluches, bolsos y papelería personalizada.</p>
           </article>
         </div>
 
         <!-- Perfiles de clientes -->
         <div class="audience-block">
-          <h3 class="subsection-title">¿A quiénes acompañamos?</h3>
+          <h3 class="subsection-title">¿A quiénes acompañamos todos los días?</h3>
           <div class="audience-grid">
             <div class="audience-card">
-              <span class="audience-tag">Estudiantes</span>
+              <span class="audience-tag">Estudiantes y Familias</span>
               <h4>Rapidez y variedad escolar</h4>
-              <p>Fotocopias, impresiones sin errores y útiles escolares a precios accesibles para tu día a día académico.</p>
+              <p>Fotocopias desde ₡20, impresiones de tareas sin errores, láminas emplasticadas y útiles escolares a precios justos.</p>
             </div>
             <div class="audience-card">
               <span class="audience-tag">Profesionales y Docentes</span>
-              <h4>Seriedad y puntualidad</h4>
-              <p>Tarjetas de presentación, folletos con precio especial docente, facturas, volantes y útiles de oficina.</p>
+              <h4>Seriedad, volumen y puntualidad</h4>
+              <p>Folletos con tarifa especial docente, tarjetas de presentación, facturas, volantes en papel bond y trámites rápidos.</p>
             </div>
             <div class="audience-card">
               <span class="audience-tag">Regalos y Detalles</span>
-              <h4>Asesoría con paciencia</h4>
-              <p>Si buscas un obsequio especial y aún no decides qué llevar, te orientamos sin presiones para que elijas con confianza.</p>
+              <h4>Asesoría cercana y sin presiones</h4>
+              <p>Tazas, peluches, bolsos de tela, separadores, broches y papelería personalizada con posibilidad de reserva del 50%.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= SERVICIOS Y PRECIOS ================= -->
+    <!-- ================= SERVICIOS, PRODUCTOS Y PRECIOS ================= -->
     <section class="section" id="servicios">
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">Catálogo Transparente</span>
-          <h2>Servicios y Lista de Precios</h2>
-          <p>Consulta nuestras tarifas en colones (₡). Haz clic en cualquier categoría para filtrar o solicita tu pedido directo por WhatsApp.</p>
+          <h2>Servicios, Productos y Lista de Precios</h2>
+          <p>Consulta nuestras 9 categorías oficiales en colones (₡). Filtra por tipo de servicio o haz clic en cualquier tarjeta para preparar tu pedido directo hacia WhatsApp.</p>
         </div>
 
         <!-- Filtros por categoría -->
@@ -216,144 +260,178 @@
           <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">Todos</button>
           <button class="filter-btn" data-filter="impresion" role="tab" aria-selected="false">Impresiones y Copias</button>
           <button class="filter-btn" data-filter="negocios" role="tab" aria-selected="false">Documentos y Negocios</button>
-          <button class="filter-btn" data-filter="papeleria" role="tab" aria-selected="false">Papelería y Regalos</button>
+          <button class="filter-btn" data-filter="papeleria" role="tab" aria-selected="false">Papelería y Stickers</button>
+          <button class="filter-btn" data-filter="regalos" role="tab" aria-selected="false">Regalos y Detalles</button>
         </div>
 
-        <!-- Tarjetas de servicios -->
+        <!-- 9 Tarjetas oficiales de Bazar Copi Art (sincronizadas con el bot 1 al 9) -->
         <div class="services-grid" id="servicesGrid">
-          <!-- Impresiones -->
+          <!-- 1. Fotocopias B/N y Color -->
           <article class="service-card" data-category="impresion">
-            <div class="service-top">
-              <span class="service-cat">Impresión</span>
-              <h3>Impresiones</h3>
+            <div>
+              <div class="service-top">
+                <span class="service-cat">01 · Fotocopiadora</span>
+                <h3>Fotocopias B/N y Color</h3>
+              </div>
+              <ul class="price-list">
+                <li><span>Blanco y negro</span><strong>₡20</strong></li>
+                <li><span>A color</span><strong>₡75</strong></li>
+                <li><span>Disponibilidad</span><strong>Entrega inmediata</strong></li>
+              </ul>
+              <p class="service-note">Nitidez garantizada en papel bond para apuntes, libros y documentos personales.</p>
             </div>
-            <ul class="price-list">
-              <li><span>Blanco y negro</span><strong>₡50</strong></li>
-              <li><span>A color</span><strong>₡100</strong></li>
-            </ul>
-            <p class="service-note">Documentos, tareas, trabajos y archivos enviados por WhatsApp.</p>
+            <button type="button" class="btn-card-select" data-category-label="Fotocopias B/N y Color (B/N ₡20 · Color ₡75)">Solicitar / Encargar este servicio →</button>
           </article>
 
-          <!-- Copias -->
+          <!-- 2. Copias de Cédula -->
           <article class="service-card" data-category="impresion">
-            <div class="service-top">
-              <span class="service-cat">Fotocopiadora</span>
-              <h3>Copias</h3>
+            <div>
+              <div class="service-top">
+                <span class="service-cat">02 · Trámites Rápidos</span>
+                <h3>Copias de Cédula</h3>
+              </div>
+              <ul class="price-list">
+                <li><span>Blanco y negro</span><strong>₡60</strong></li>
+                <li><span>A color</span><strong>₡180</strong></li>
+                <li><span>Formato</span><strong>Ambos lados en 1 hoja</strong></li>
+              </ul>
+              <p class="service-note">Centradas, claras y legibles para trámites bancarios, institucionales o laborales.</p>
             </div>
-            <ul class="price-list">
-              <li><span>Blanco y negro</span><strong>₡20</strong></li>
-              <li><span>A color</span><strong>₡75</strong></li>
-            </ul>
-            <p class="service-note">Nitidez garantizada y entrega inmediata.</p>
+            <button type="button" class="btn-card-select" data-category-label="Copias de Cédula (B/N ₡60 · Color ₡180)">Solicitar / Encargar este servicio →</button>
           </article>
 
-          <!-- Copias de cédula -->
+          <!-- 3. Impresiones de Documentos -->
           <article class="service-card" data-category="impresion">
-            <div class="service-top">
-              <span class="service-cat">Fotocopiadora</span>
-              <h3>Copias de Cédula</h3>
+            <div>
+              <div class="service-top">
+                <span class="service-cat">03 · Impresión Digital</span>
+                <h3>Impresiones de Documentos</h3>
+              </div>
+              <ul class="price-list">
+                <li><span>Blanco y negro</span><strong>₡50</strong></li>
+                <li><span>A color</span><strong>₡100</strong></li>
+                <li><span>Recepción</span><strong>Archivos por WhatsApp</strong></li>
+              </ul>
+              <p class="service-note">Envíanos tus PDF, Word o imágenes por WhatsApp y retira sin hacer filas.</p>
             </div>
-            <ul class="price-list">
-              <li><span>Blanco y negro</span><strong>₡60</strong></li>
-              <li><span>A color</span><strong>₡180</strong></li>
-            </ul>
-            <p class="service-note">Formato claro y legible para tus trámites.</p>
+            <button type="button" class="btn-card-select" data-category-label="Impresiones de Documentos (B/N ₡50 · Color ₡100)">Solicitar / Encargar este servicio →</button>
           </article>
 
-          <!-- Emplasticado -->
+          <!-- 4. Folletos y Guías de Estudio -->
+          <article class="service-card" data-category="impresion">
+            <div>
+              <div class="service-top">
+                <span class="service-cat">04 · Educación</span>
+                <h3>Folletos y Guías de Estudio</h3>
+              </div>
+              <ul class="price-list">
+                <li><span>Por página</span><strong>₡20</strong></li>
+                <li><span>Docentes y grupos</span><strong>Precio especial</strong></li>
+                <li><span>Acabado</span><strong>Ordenado y revisado</strong></li>
+              </ul>
+              <p class="service-note">Ideal para antologías, prácticas de examen, guías didácticas y material escolar.</p>
+            </div>
+            <button type="button" class="btn-card-select" data-category-label="Folletos y Guías de Estudio (₡20 por pág. · Precio especial docentes)">Solicitar / Encargar este servicio →</button>
+          </article>
+
+          <!-- 5. Emplasticado y Protección -->
           <article class="service-card" data-category="negocios">
-            <div class="service-top">
-              <span class="service-cat">Protección</span>
-              <h3>Emplasticado</h3>
+            <div>
+              <div class="service-top">
+                <span class="service-cat">05 · Protección Térmica</span>
+                <h3>Emplasticado y Protección</h3>
+              </div>
+              <ul class="price-list">
+                <li><span>Tamaño carné / cédula</span><strong>Desde ₡600</strong></li>
+                <li><span>Carta, oficio y láminas</span><strong>Según tamaño</strong></li>
+              </ul>
+              <p class="service-note">Sellado térmico duradero para proteger carnés, certificados, menús y fichas educativas.</p>
             </div>
-            <ul class="price-list">
-              <li><span>Según tamaño del artículo</span><strong>Desde ₡600</strong></li>
-            </ul>
-            <p class="service-note">Protege carnés, documentos importantes, láminas y fichas.</p>
+            <button type="button" class="btn-card-select" data-category-label="Emplasticado y Protección (Desde ₡600 según tamaño)">Solicitar / Encargar este servicio →</button>
           </article>
 
-          <!-- Tarjetas de presentación -->
+          <!-- 6. Tarjetas de Presentación -->
           <article class="service-card" data-category="negocios">
-            <div class="service-top">
-              <span class="service-cat">Imagen Profesional</span>
-              <h3>Tarjetas de Presentación</h3>
+            <div>
+              <div class="service-top">
+                <span class="service-cat">06 · Imagen Profesional</span>
+                <h3>Tarjetas de Presentación</h3>
+              </div>
+              <ul class="price-list">
+                <li><span>Impresión un solo lado</span><strong>₡2.000</strong></li>
+                <li><span>Impresión ambos lados</span><strong>₡2.500</strong></li>
+                <li><span>Personalizados</span><strong>Reserva con 50%</strong></li>
+              </ul>
+              <p class="service-note">Corte preciso y excelente presentación para impulsar tu emprendimiento o servicio.</p>
             </div>
-            <ul class="price-list">
-              <li><span>Un solo lado</span><strong>₡2.000</strong></li>
-              <li><span>Ambos lados</span><strong>₡2.500</strong></li>
-            </ul>
-            <p class="service-note">Acabado profesional para destacar tu marca o negocio.</p>
+            <button type="button" class="btn-card-select" data-category-label="Tarjetas de Presentación (1 lado ₡2.000 · 2 lados ₡2.500)">Solicitar / Encargar este servicio →</button>
           </article>
 
-          <!-- Facturas y Volantes -->
+          <!-- 7. Facturas y Volantes Bond -->
           <article class="service-card" data-category="negocios">
-            <div class="service-top">
-              <span class="service-cat">Comercial</span>
-              <h3>Facturas y Volantes</h3>
+            <div>
+              <div class="service-top">
+                <span class="service-cat">07 · Comercial</span>
+                <h3>Facturas y Volantes Bond</h3>
+              </div>
+              <ul class="price-list">
+                <li><span>Facturas (según diseño)</span><strong>Desde ₡3.000</strong></li>
+                <li><span>Volantes Papel Bond (100 uds)</span><strong>₡5.000</strong></li>
+              </ul>
+              <p class="service-note">Material comercial impreso para promocionar tus ventas y mantener tu negocio en orden.</p>
             </div>
-            <ul class="price-list">
-              <li><span>Facturas (según diseño)</span><strong>Desde ₡3.000</strong></li>
-              <li><span>Volantes Papel Bond (100 uds)</span><strong>₡5.000</strong></li>
-            </ul>
-            <p class="service-note">Material impreso para impulsar tus ventas y orden comercial.</p>
+            <button type="button" class="btn-card-select" data-category-label="Facturas y Volantes Bond (Facturas desde ₡3.000 · 100 Volantes ₡5.000)">Solicitar / Encargar este servicio →</button>
           </article>
 
-          <!-- Folletos -->
-          <article class="service-card" data-category="impresion">
-            <div class="service-top">
-              <span class="service-cat">Educación</span>
-              <h3>Folletos</h3>
-            </div>
-            <ul class="price-list">
-              <li><span>Por página</span><strong>₡20</strong></li>
-              <li><span>Docentes</span><strong>Precio especial</strong></li>
-            </ul>
-            <p class="service-note">Ideal para guías de estudio, antologías y material de clase.</p>
-          </article>
-
-          <!-- Artículos de papelería -->
+          <!-- 8. Artículos de Papelería y Stickers -->
           <article class="service-card" data-category="papeleria">
-            <div class="service-top">
-              <span class="service-cat">Papelería</span>
-              <h3>Artículos de Papelería</h3>
+            <div>
+              <div class="service-top">
+                <span class="service-cat">08 · Papelería Creativa</span>
+                <h3>Papelería y Stickers</h3>
+              </div>
+              <ul class="price-list">
+                <li><span>Stickers personalizados (50 uds)</span><strong>₡2.500</strong></li>
+                <li><span>Papelería personalizada</span><strong>Desde ₡8.000</strong></li>
+              </ul>
+              <p class="service-note">Útiles escolares, oficina (libretas, post-it) y etiquetas adhesivas para tu marca.</p>
             </div>
-            <ul class="price-list">
-              <li><span>Papelería personalizada</span><strong>Desde ₡8.000</strong></li>
-              <li><span>Stickers (50 unidades)</span><strong>₡2.500</strong></li>
-            </ul>
-            <p class="service-note">Útiles escolares, oficina (post-it, libretas) y diseños personalizados.</p>
+            <button type="button" class="btn-card-select" data-category-label="Artículos de Papelería y Stickers (50 Stickers ₡2.500 · Personalizada desde ₡8.000)">Solicitar / Encargar este producto →</button>
           </article>
 
-          <!-- Artículos de regalo -->
-          <article class="service-card service-card-wide" data-category="papeleria">
-            <div class="service-top">
-              <span class="service-cat">Detalles Especiales</span>
-              <h3>Artículos de Regalo</h3>
+          <!-- 9. Artículos de Regalo y Detalles -->
+          <article class="service-card service-card-wide" data-category="regalos">
+            <div>
+              <div class="service-top">
+                <span class="service-cat">09 · Detalles Especiales</span>
+                <h3>Artículos de Regalo y Detalles</h3>
+              </div>
+              <ul class="price-list price-list-cols">
+                <li><span>Broches pequeños</span><strong>₡600</strong></li>
+                <li><span>Broches grandes</span><strong>₡1.000</strong></li>
+                <li><span>Separadores de libros</span><strong>₡1.500</strong></li>
+                <li><span>Tazas de regalo</span><strong>₡1.700</strong></li>
+                <li><span>Peluches</span><strong>Desde ₡2.500</strong></li>
+                <li><span>Bolsos de tela</span><strong>₡3.000</strong></li>
+              </ul>
+              <p class="service-note">Opciones listas para obsequiar o personalizar según la ocasión. Escríbenos para ver diseños disponibles hoy.</p>
             </div>
-            <ul class="price-list price-list-cols">
-              <li><span>Broches pequeños</span><strong>₡600</strong></li>
-              <li><span>Broches grandes</span><strong>₡1.000</strong></li>
-              <li><span>Separadores</span><strong>₡1.500</strong></li>
-              <li><span>Tazas</span><strong>₡1.700</strong></li>
-              <li><span>Peluches</span><strong>Desde ₡2.500</strong></li>
-              <li><span>Bolsos de tela</span><strong>₡3.000</strong></li>
-            </ul>
-            <p class="service-note">Opciones listas para regalar o personalizar según la ocasión.</p>
+            <button type="button" class="btn-card-select" data-category-label="Artículos de Regalo y Detalles (Desde ₡600: Broches, Separadores, Tazas, Peluches, Bolsos)">Solicitar / Encargar artículo de regalo →</button>
           </article>
         </div>
 
         <div class="services-cta-banner">
           <div>
-            <h3>¿Necesitas cotizar o enviar un archivo para imprimir?</h3>
-            <p>Escríbenos directamente por WhatsApp y te atendemos en menos de 10 minutos.</p>
+            <h3>¿Necesitas cotizar o enviar un documento para imprimir sin hacer fila?</h3>
+            <p>Envíanos tu archivo o consulta por WhatsApp (+506 6476-0290) y te respondemos en menos de 10 minutos.</p>
           </div>
           <a
-            href="https://wa.me/50664760290"
+            href="https://wa.me/50664760290?text=Hola%20Bazar%20Copi%20Art%2C%20quiero%20enviar%20un%20archivo%20para%20imprimir%20y%20pasar%20a%20retirar."
             target="_blank"
             rel="noopener noreferrer"
             class="btn btn-whatsapp"
           >
-            Enviar mensaje ahora
+            Enviar archivo ahora
           </a>
         </div>
       </div>
@@ -364,8 +442,8 @@
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">Excelencia Operativa</span>
-          <h2>Nuestro Compromiso de Servicio</h2>
-          <p>Trabajamos con estándares medibles y un código de servicio claro para que cada visita o pedido en línea sea una excelente experiencia.</p>
+          <h2>Nuestro Compromiso de Calidad</h2>
+          <p>Trabajamos con indicadores medibles, atención cálida y un código de servicio claro en cada impresión, encargo o regalo.</p>
         </div>
 
         <!-- Tabs de calidad -->
@@ -380,28 +458,28 @@
           <div class="kpi-grid">
             <div class="kpi-card">
               <span class="kpi-value">&lt; 5 / 10 min</span>
-              <h4>Tiempo de Primera Respuesta</h4>
-              <p>Menos de 5 minutos en atención presencial y menos de 10 minutos en línea.</p>
+              <h4>Primera Respuesta</h4>
+              <p>Menos de 5 minutos en atención presencial y menos de 10 minutos por WhatsApp.</p>
             </div>
             <div class="kpi-card">
-              <span class="kpi-value">85%</span>
+              <span class="kpi-value">85%+</span>
               <h4>Clientes Satisfechos</h4>
-              <p>Meta de calificación buena y excelente en cada experiencia de compra.</p>
+              <p>Calificación sobresaliente en rapidez, nitidez de impresión y amabilidad.</p>
             </div>
             <div class="kpi-card">
               <span class="kpi-value">90%</span>
-              <h4>Solución desde el Primer Mensaje</h4>
-              <p>Atención completa desde tu primera consulta sin vueltas innecesarias.</p>
+              <h4>Solución al Primer Mensaje</h4>
+              <p>Precios claros, opciones completas y confirmación inmediata sin vueltas.</p>
             </div>
             <div class="kpi-card">
               <span class="kpi-value">97%</span>
               <h4>Entregas a Tiempo</h4>
-              <p>Cumplimos el día, hora y forma acordada desde el inicio de tu pedido.</p>
+              <p>Tu encargo listo a la hora acordada para que solo pases a retirar sin filas.</p>
             </div>
             <div class="kpi-card">
               <span class="kpi-value">95%</span>
-              <h4>Precisión de Pedidos</h4>
-              <p>Recibes tu producto o impresión exactamente como se te garantizó.</p>
+              <h4>Precisión Garantizada</h4>
+              <p>Verificamos formato, páginas y acabados; garantía de corrección dentro de 48 h.</p>
             </div>
           </div>
         </div>
@@ -411,28 +489,28 @@
           <div class="steps-grid">
             <div class="step-card">
               <span class="step-num">01</span>
-              <h4>Llegada del cliente</h4>
-              <p>Te damos la bienvenida de forma cordial y con una sonrisa.</p>
+              <h4>Llegada o Saludo Cordial</h4>
+              <p>Te recibimos en los primeros 10 segundos con amabilidad en tienda o por WhatsApp.</p>
             </div>
             <div class="step-card">
               <span class="step-num">02</span>
-              <h4>Identificar qué necesitas</h4>
-              <p>Consultamos amablemente en qué podemos ayudarte hoy.</p>
+              <h4>Identificar tu Necesidad</h4>
+              <p>Escuchamos con atención el formato, cantidad, papel o detalle de regalo que buscas.</p>
             </div>
             <div class="step-card">
               <span class="step-num">03</span>
-              <h4>Brindar información</h4>
-              <p>Te explicamos precios, opciones y disponibilidad de forma clara y honesta.</p>
+              <h4>Información Clara y Veraz</h4>
+              <p>Confirmamos precio exacto en colones (₡), disponibilidad y hora de entrega.</p>
             </div>
             <div class="step-card">
               <span class="step-num">04</span>
-              <h4>Compra y pago ágil</h4>
-              <p>Facilitamos el pago rápido y seguro por medio de SINPE Móvil o efectivo.</p>
+              <h4>Pago Ágil (SINPE o Efectivo)</h4>
+              <p>Facilitamos pago inmediato o anticipo del 50% en trabajos personalizados.</p>
             </div>
             <div class="step-card">
               <span class="step-num">05</span>
-              <h4>Despedida amable</h4>
-              <p>Agradecemos tu preferencia y te deseamos un excelente día.</p>
+              <h4>Retiro sin Filas y Despedida</h4>
+              <p>Entregamos tu trabajo revisado en Asturias, San Juan y agradecemos tu confianza.</p>
             </div>
           </div>
         </div>
@@ -440,72 +518,69 @@
         <!-- Panel 3: 8 Normas de Código de servicio -->
         <div class="q-panel" id="panel-codigo">
           <div class="rules-grid">
-            <div class="rule-item"><strong>1. Puntualidad:</strong> Listos de 5 a 10 minutos antes de abrir el local.</div>
-            <div class="rule-item"><strong>2. Saludo inmediato:</strong> Saludar al cliente en los primeros 10 segundos.</div>
-            <div class="rule-item"><strong>3. Buena presentación:</strong> Imagen limpia, ordenada y profesional.</div>
-            <div class="rule-item"><strong>4. Escucha activa:</strong> Escuchar sin interrupciones para entender tu necesidad.</div>
-            <div class="rule-item"><strong>5. Información veraz:</strong> Respuestas claras, correctas y en lenguaje sencillo.</div>
-            <div class="rule-item"><strong>6. Soluciones reales:</strong> Proponer al menos una solución adecuada a cada solicitud.</div>
-            <div class="rule-item"><strong>7. Respeto por tu tiempo:</strong> Atender tu solicitud en un máximo de 2 minutos.</div>
-            <div class="rule-item"><strong>8. Trato personalizado:</strong> Respeto, empatía y atención a tus necesidades particulares.</div>
+            <div class="rule-item"><strong>1. Puntualidad:</strong> Estación y equipos listos de 5 a 10 minutos antes de abrir el local (6:30 a.m. L–V y 9:00 a.m. Sáb).</div>
+            <div class="rule-item"><strong>2. Saludo inmediato:</strong> Saludar cordialmente a cada cliente en los primeros 10 segundos de contacto.</div>
+            <div class="rule-item"><strong>3. Buena presentación:</strong> Local limpio, ordenado y muestras de papelería/regalos bien cuidadas.</div>
+            <div class="rule-item"><strong>4. Escucha activa:</strong> Atender sin interrupciones cada indicación de páginas, color, tamaño o diseño.</div>
+            <div class="rule-item"><strong>5. Información veraz:</strong> Brindar precios transparentes desde ₡20 y tarifas especiales a docentes.</div>
+            <div class="rule-item"><strong>6. Soluciones reales:</strong> Ofrecer alternativas de papel, diseño o regalo adecuadas a cada presupuesto.</div>
+            <div class="rule-item"><strong>7. Confidencialidad de archivos:</strong> Usar los documentos enviados por el cliente exclusivamente para su impresión.</div>
+            <div class="rule-item"><strong>8. Garantía y respaldo:</strong> Revisar cualquier observación o cambio dentro de las primeras 48 horas con la encargada.</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= CHATBOT DE PREGUNTAS FRECUENTES ================= -->
+    <!-- ================= ASISTENTE VIRTUAL DUAL: FAQ Y PEDIDOS PASO A PASO ================= -->
     <section class="section" id="preguntas">
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">Respuestas al Instante</span>
-          <h2>Preguntas y Pedidos Fáciles</h2>
-          <p>Elige una pregunta rápida o escribe lo que necesitas abajo. Si quieres, aquí mismo dejamos tu pedido listo para WhatsApp.</p>
+          <h2>Asistente Virtual Copi Art: FAQ y Pedidos Paso a Paso</h2>
+          <p>Elige una pregunta rápida o inicia tu pedido por encargo en 5 pasos. Al terminar, tu ficha queda guardada en nuestro CRM y lista para abrir en WhatsApp.</p>
         </div>
 
         <div class="chatbot-wrapper">
           <!-- Columna izquierda: botones de preguntas rápidas + Bot paso a paso -->
           <div class="faq-quick-panel">
-            <h3>Opciones Rápidas</h3>
-            <p class="faq-panel-desc">Toca "Hacer Pedido Paso a Paso" para pedir guiado, o elige una pregunta común:</p>
+            <h3>Asistente y Encargos</h3>
+            <p class="faq-panel-desc">Inicia un pedido guiado paso a paso (sincronizado con nuestro bot de WhatsApp) o toca una consulta frecuente:</p>
             <div class="faq-chips" id="faqChips">
               <button type="button" class="faq-chip faq-chip-order" id="startStepOrderBtn">
                 📝 Hacer Pedido Paso a Paso (Nombre → Datos → Menú 1 al 9)
               </button>
               <button type="button" class="faq-chip" data-faq="horario">
-                🕒 ¿Cuál es el horario de atención?
+                🕒 ¿Cuál es el horario de atención y los domingos?
               </button>
               <button type="button" class="faq-chip" data-faq="impresiones">
-                🖨️ ¿Cuánto cuestan las impresiones y copias?
-              </button>
-              <button type="button" class="faq-chip" data-faq="ubicacion">
-                📍 ¿Dónde están ubicados?
+                🖨️ ¿Cuánto cuestan las copias, impresiones, cédulas y folletos?
               </button>
               <button type="button" class="faq-chip" data-faq="encargo">
-                📦 ¿Cómo hago un pedido por encargo?
+                📦 ¿Cómo funciona el pedido por encargo y retiro sin filas?
+              </button>
+              <button type="button" class="faq-chip" data-faq="ubicacion">
+                📍 ¿Dónde están ubicados y cómo llego con Google Maps?
               </button>
               <button type="button" class="faq-chip" data-faq="pagos">
-                💳 ¿Qué métodos de pago aceptan?
-              </button>
-              <button type="button" class="faq-chip" data-faq="regalos">
-                🎁 ¿Qué artículos de regalo y papelería ofrecen?
+                💳 ¿Qué métodos de pago aceptan y piden adelanto del 50%?
               </button>
               <button type="button" class="faq-chip" data-faq="negocios">
-                💼 ¿Hacen tarjetas, facturas, volantes y emplasticados?
+                💼 ¿Hacen tarjetas de presentación, facturas, volantes y emplasticados?
               </button>
-              <button type="button" class="faq-chip" data-faq="tiempos">
-                ⚡ ¿Cuánto tardan en responder y entregar?
+              <button type="button" class="faq-chip" data-faq="regalos">
+                🎁 ¿Qué artículos de regalo, stickers y papelería tienen?
               </button>
             </div>
           </div>
 
           <!-- Columna derecha: ventana del chatbot -->
-          <div class="chatbot-card" aria-label="Chat de preguntas frecuentes">
+          <div class="chatbot-card" aria-label="Chat de preguntas frecuentes y pedidos">
             <div class="chatbot-header">
               <div class="chatbot-agent">
-                <img src="assets/logo-copiart-opt.jpg" alt="Asistente Bazar Copi Art" class="chatbot-avatar" width="42" height="42" loading="lazy" />
+                <img src="logo.png" alt="Asistente Bazar Copi Art" width="42" height="42" loading="lazy" decoding="async" class="chatbot-avatar" />
                 <div>
                   <strong>Asistente Copi Art</strong>
-                  <span class="chatbot-status">En línea · Te respondemos al instante</span>
+                  <span class="chatbot-status">En línea · Respuesta inmediata</span>
                 </div>
               </div>
               <button type="button" class="chatbot-reset" id="chatbotReset" title="Reiniciar conversación">
@@ -514,21 +589,35 @@
             </div>
 
             <div class="chatbot-messages" id="chatbotMessages" role="log" aria-live="polite">
-              <!-- Mensaje inicial generado también desde HTML para carga inmediata -->
               <div class="chat-msg bot">
                 <div class="chat-bubble">
-                  ¡Hola! 👋 Soy el asistente virtual de <strong>Bazar Copi Art</strong>.
-                  Selecciona una pregunta frecuente a la izquierda o escribe tu duda abajo y con gusto te ayudaré.
+                  ¡Holaaa! 👋 Bienvenido(a) a <strong>Bazar Copi Art</strong>. Gracias por escribirnos, estamos felices de ayudarte.<br><br>
+                  ¿Qué necesitas hoy?<br>
+                  • Consultar precios de copias, impresiones o folletos docentes.<br>
+                  • Encargar tarjetas, facturas, volantes o emplasticados.<br>
+                  • Ver regalos (tazas, peluches, bolsos, stickers y papelería).<br>
+                  • Preparar tu pedido en 5 pasos para retirar sin filas.<br><br>
+                  <em>¡Selecciona una opción a la izquierda o escribe tu consulta abajo!</em>
                 </div>
               </div>
             </div>
 
-            <form class="chatbot-input-bar" id="chatbotForm">
+            <form class="chatbot-input-bar" id="chatbotForm" novalidate>
+              <input
+                type="text"
+                name="website"
+                id="chatbotHp"
+                class="hp-field"
+                tabindex="-1"
+                autocomplete="off"
+                aria-hidden="true"
+              />
               <input
                 type="text"
                 id="chatbotInput"
-                placeholder="Escribe tu pregunta aquí (ej. precios, horario, SINPE, regalos)..."
+                placeholder="Escribe tu pregunta aquí (ej. copias, horario, SINPE, tazas, tarjetas)..."
                 autocomplete="off"
+                maxlength="500"
                 required
               />
               <button type="submit" class="btn btn-primary btn-sm">Enviar</button>
@@ -543,15 +632,15 @@
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">Contacto Directo</span>
-          <h2>Haz tu pedido o consulta por WhatsApp</h2>
-          <p>Atendemos presencialmente y por encargo. Escríbenos por WhatsApp, coordinamos tu pedido y solo pasas a retirar cuando esté listo.</p>
+          <h2>Prepara tu pedido o encargo por WhatsApp</h2>
+          <p>Atendemos presencialmente en Asturias, San Juan y por encargo digital. Envía tu pedido, lo preparamos con cuidado y solo pasas a retirar cuando esté listo.</p>
         </div>
 
         <div class="contact-grid">
-          <!-- Información de contacto y horario -->
+          <!-- Información de contacto, horarios y pagos -->
           <div class="contact-info-card">
             <div class="info-block">
-              <h3>Horario de Atención</h3>
+              <h3>Horario y Modalidad</h3>
               <ul class="schedule-list">
                 <li>
                   <span>Lunes a Viernes</span>
@@ -563,20 +652,25 @@
                 </li>
                 <li>
                   <span>Domingos</span>
-                  <strong>Cerrado para retiros*</strong>
+                  <strong>Encargos por WhatsApp*</strong>
+                </li>
+                <li>
+                  <span>Trabajos Personalizados</span>
+                  <strong>Reserva con el 50%</strong>
                 </li>
               </ul>
-              <p class="schedule-footnote">*Los domingos recibimos pedidos por encargo vía WhatsApp para retirar el lunes.</p>
+              <p class="schedule-footnote">*Los domingos recibimos archivos y pedidos por WhatsApp para entregarlos listos el lunes temprano.</p>
             </div>
 
             <div class="info-block">
-              <h3>Modalidad y Pagos</h3>
-              <p><strong>Ubicación:</strong> Asturias, San Juan, San José, Costa Rica (<a href="#ubicacion" class="inline-map-link">ver mapa y cómo llegar</a>).</p>
-              <p><strong>Métodos de pago:</strong> SINPE Móvil y Efectivo.</p>
+              <h3>Ubicación y Métodos de Pago</h3>
+              <p><strong>Tienda física:</strong> Asturias, San Juan, San José, Costa Rica (<a href="#ubicacion" class="inline-map-link">ver mapa abajo</a>).</p>
+              <p><strong>Pagos aceptados:</strong> SINPE Móvil y Efectivo.</p>
+              <p><strong>WhatsApp Oficial:</strong> +506 6476-0290.</p>
             </div>
 
             <a
-              href="https://wa.me/50664760290"
+              href="https://wa.me/50664760290?text=Hola%20Bazar%20Copi%20Art%2C%20me%20gustar%C3%ADa%20recibir%20atenci%C3%B3n%20personalizada."
               target="_blank"
               rel="noopener noreferrer"
               class="btn btn-whatsapp btn-block"
@@ -586,15 +680,15 @@
             </a>
           </div>
 
-          <!-- Asistente rápido de pedido -->
+          <!-- Formulario rápido de pedido -->
           <div class="contact-form-card">
             <h3>Prepara tu mensaje de pedido</h3>
-            <p class="form-subtitle">Completa los datos, copiamos tu mensaje automáticamente y te llevamos directo al WhatsApp oficial de Bazar Copi Art para que solo lo pegues y envíes.</p>
+            <p class="form-subtitle">Completa tus datos (o usa el Asistente de 5 Pasos arriba) y te llevaremos directo al WhatsApp oficial de Bazar Copi Art con tu pedido armado.</p>
 
             <form id="whatsappOrderForm" class="order-form" novalidate>
               <div class="hp-field" aria-hidden="true">
-                <label for="orderWebsite">Sitio web (no llenar)</label>
-                <input type="text" id="orderWebsite" name="website" tabindex="-1" autocomplete="off" />
+                <label for="orderCompany">No llenar este campo</label>
+                <input type="text" id="orderCompany" name="company" tabindex="-1" autocomplete="off" />
               </div>
 
               <div class="form-group">
@@ -603,34 +697,27 @@
               </div>
 
               <div class="form-group">
-                <label for="customerPhone">Tu WhatsApp / Teléfono</label>
-                <input type="tel" id="customerPhone" placeholder="Ej. 8888-8888" minlength="8" maxlength="20" autocomplete="tel" required />
-              </div>
-
-              <div class="form-group">
-                <label for="serviceType">Servicio o producto</label>
+                <label for="serviceType">Servicio o producto de interés</label>
                 <select id="serviceType" required>
-                  <option value="Impresiones / Copias">Impresiones / Copias</option>
-                  <option value="Copias de cédula">Copias de cédula</option>
-                  <option value="Emplasticado">Emplasticado</option>
-                  <option value="Tarjetas de presentación">Tarjetas de presentación</option>
-                  <option value="Facturas o Volantes">Facturas o Volantes</option>
-                  <option value="Folletos">Folletos (Normal / Docente)</option>
-                  <option value="Artículos de papelería o Stickers">Artículos de papelería / Stickers</option>
-                  <option value="Artículos de regalo">Artículos de regalo (Tazas, bolsos, peluches, etc.)</option>
-                  <option value="Otra consulta">Otra consulta</option>
+                  <option value="Fotocopias B/N y Color (B/N ₡20 · Color ₡75)">1. Fotocopias B/N y Color (B/N ₡20 · Color ₡75)</option>
+                  <option value="Copias de Cédula (B/N ₡60 · Color ₡180)">2. Copias de Cédula (B/N ₡60 · Color ₡180)</option>
+                  <option value="Impresiones de Documentos (B/N ₡50 · Color ₡100)">3. Impresiones de Documentos (B/N ₡50 · Color ₡100)</option>
+                  <option value="Folletos y Guías de Estudio (₡20 por pág. · Precio especial docentes)">4. Folletos y Guías de Estudio (₡20 por pág. · Precio especial docentes)</option>
+                  <option value="Emplasticado y Protección (Desde ₡600 según tamaño)">5. Emplasticado y Protección (Desde ₡600 según tamaño)</option>
+                  <option value="Tarjetas de Presentación (1 lado ₡2.000 · 2 lados ₡2.500)">6. Tarjetas de Presentación (1 lado ₡2.000 · 2 lados ₡2.500)</option>
+                  <option value="Facturas y Volantes Bond (Facturas desde ₡3.000 · 100 Volantes ₡5.000)">7. Facturas y Volantes Bond (Facturas desde ₡3.000 · 100 Volantes ₡5.000)</option>
+                  <option value="Artículos de Papelería y Stickers (50 Stickers ₡2.500 · Personalizada desde ₡8.000)">8. Artículos de Papelería y Stickers (50 Stickers ₡2.500 · Personalizada desde ₡8.000)</option>
+                  <option value="Artículos de Regalo y Detalles (Desde ₡600: Broches, Separadores, Tazas, Peluches, Bolsos)">9. Artículos de Regalo y Detalles (Desde ₡600: Broches, Separadores, Tazas, Peluches, Bolsos)</option>
                 </select>
               </div>
 
               <div class="form-group">
-                <label for="orderDetails">Detalles del pedido</label>
-                <textarea id="orderDetails" rows="3" placeholder="Ej. 10 impresiones a color, o consulta sobre taza personalizada..." required></textarea>
+                <label for="orderDetails">Detalles del pedido (cantidad, B/N o color, hora de retiro)</label>
+                <textarea id="orderDetails" rows="3" placeholder="Ej. 15 impresiones a color en tamaño carta para pasar a retirar hoy a las 2:00 p.m., pago por SINPE..." required></textarea>
               </div>
 
-              <div id="orderTurnstileBox" class="turnstile-slot"></div>
-
               <button type="submit" class="btn btn-primary btn-block">
-                Copiar mensaje e ir a WhatsApp
+                Enviar pedido armado a WhatsApp
               </button>
               <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
             </form>
@@ -644,8 +731,8 @@
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">Dónde Estamos</span>
-          <h2>Nuestra Ubicación</h2>
-          <p>Visítanos presencialmente o pasa a retirar tus encargos en <strong>Asturias, San Juan, San José</strong>.</p>
+          <h2>Nuestra Ubicación en San José</h2>
+          <p>Visítanos presencialmente o pasa a retirar tus encargos sin filas en <strong>Asturias, San Juan, San José</strong>.</p>
         </div>
 
         <div class="location-grid">
@@ -654,16 +741,16 @@
               <h3>Bazar Copi Art · Tienda Física</h3>
               <p class="location-address-main">📍 Asturias, San Juan, San José, Costa Rica</p>
               <div class="location-list">
-                <p><strong>🕒 Horario para retiros:</strong> Lunes a Viernes de 6:30 a.m. a 4:30 p.m. · Sábados de 9:00 a.m. a 1:00 p.m.</p>
-                <p><strong>🚶 Retiro sin filas:</strong> Envía tus documentos o pedido por WhatsApp (<a href="https://wa.me/50664760290" target="_blank" rel="noopener noreferrer" class="inline-map-link">+506 6476-0290</a>) y pasa cuando te avisemos que está listo.</p>
-                <p><strong>💳 Pagos en tienda:</strong> SINPE Móvil y Efectivo.</p>
+                <p><strong>🕒 Horario en tienda:</strong> Lunes a Viernes de 6:30 a.m. a 4:30 p.m. · Sábados de 9:00 a.m. a 1:00 p.m.</p>
+                <p><strong>🚶 Retiro sin filas:</strong> Envía tus documentos o pedido por WhatsApp (<a href="https://wa.me/50664760290" target="_blank" rel="noopener noreferrer" class="inline-map-link">+506 6476-0290</a>) y pasa apenas te confirmemos que está listo.</p>
+                <p><strong>💳 Pagos en tienda y en línea:</strong> SINPE Móvil y Efectivo.</p>
               </div>
             </div>
 
             <div>
               <div class="location-actions">
                 <a
-                  href="https://www.google.com/maps/place/San+Jos%C3%A9,+San+Juan,+Asturias/@9.9683717,-84.0588554,16.91z/data=!4m6!3m5!1s0x8fa0e4f67613bc4b:0xefb8e1292a5672b9!8m2!3d9.9671857!4d-84.0610105!16s%2Fg%2F1th82_z6?hl=es&entry=ttu&g_ep=EgoyMDI2MTEyMi4wIKXMDSoASAFQAw%3D%3D"
+                  href="https://www.google.com/maps/place/San+Jos%C3%A9,+San+Juan,+Asturias/@9.9683717,-84.0588554,16.91z/data=!4m6!3m5!1s0x8fa0e4f67613bc4b:0xefb8e1292a5672b9!8m2!3d9.9671857!4d-84.0610105!16s%2Fg%2F1th82_z6?hl=es"
                   target="_blank"
                   rel="noopener noreferrer"
                   class="btn btn-primary"
@@ -697,82 +784,31 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <img src="assets/logo-copiart-opt.jpg" alt="Logo Bazar Copi Art" class="footer-logo" width="44" height="44" loading="lazy" />
+        <img src="logo.png" alt="Logo Bazar Copi Art" width="46" height="46" loading="lazy" decoding="async" class="footer-logo" />
         <div>
-          <strong>Bazar Copi Art</strong>
-          <p>Asturias, San Juan, San José · Cercanía, inmediatez, calidad y gran variedad.</p>
+          <strong>BAZAR COPI ART</strong>
+          <p>Papelería · Impresiones · Regalos — Asturias, San Juan, San José, Costa Rica.</p>
         </div>
       </div>
 
       <div class="footer-links">
         <a href="#nosotros">Nosotros</a>
-        <a href="#servicios">Precios</a>
+        <a href="#servicios">Servicios y Precios</a>
         <a href="#calidad">Calidad</a>
+        <a href="#preguntas">Asistente</a>
         <a href="#contacto">Contacto</a>
         <a href="#ubicacion">Ubicación</a>
-        <a href="admin.html">Entrar a Mi Negocio</a>
+        <a href="privacidad.html">Privacidad</a>
         <a href="terminos.html">Términos y Condiciones</a>
-        <a href="privacidad.html">Política de Privacidad</a>
-        <button type="button" class="footer-legal-btn" id="openCookiesBtn">Preferencias de Cookies</button>
       </div>
 
       <p class="footer-copy">&copy; <span id="currentYear"></span> Bazar Copi Art. Todos los derechos reservados.</p>
     </div>
   </footer>
 
-  <!-- Aviso sencillo de Cookies -->
-  <aside class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Aviso sobre cookies" style="display: none;">
-    <div class="cookie-banner-text">
-      <strong>🍪 Aviso sobre Cookies y Privacidad:</strong> Usamos únicamente cookies necesarias para que esta página y tu asistente funcionen bien. No vendemos tus datos ni mostramos anuncios.
-    </div>
-    <div class="cookie-banner-actions">
-      <button type="button" class="btn btn-primary btn-sm" id="acceptAllCookiesBtn">Aceptar</button>
-      <button type="button" class="btn btn-outline btn-sm" id="acceptEssentialCookiesBtn">Solo necesarias</button>
-      <button type="button" class="cookie-link-btn" id="openCookiesFromBannerBtn">Leer aviso</button>
-    </div>
-  </aside>
-
-  <!-- Ventana de Términos, Privacidad y Cookies -->
-  <div class="legal-modal-backdrop" id="legalModal" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
-    <div class="legal-modal-card">
-      <div class="legal-modal-header">
-        <h3 id="legalModalTitle">Términos, Condiciones y Cookies</h3>
-        <button type="button" class="legal-modal-close" id="closeLegalModalBtn" aria-label="Cerrar aviso">&times;</button>
-      </div>
-      <div class="legal-modal-body">
-        <section class="legal-block">
-          <h4>1. Términos y Condiciones de Pedidos</h4>
-          <ul>
-            <li><strong>Precios en colones (₡):</strong> Los precios mostrados en la página aplican para trabajos estándar. Los trabajos personalizados (tarjetas, facturas, papelería personalizada o tamaños especiales de emplasticado) se confirman en precio final y tiempo de entrega por WhatsApp (<strong>+506 6476-0290</strong>) antes de prepararse.</li>
-            <li><strong>Pedidos por encargo y retiros:</strong> Los pedidos se preparan para retirar en el negocio (Asturias, San Juan, San José) dentro del horario de atención (Lunes a Viernes de 6:30 a.m. a 4:30 p.m., Sábados de 9:00 a.m. a 1:00 p.m.). Los domingos recibimos encargos para retirar el lunes.</li>
-            <li><strong>Archivos para imprimir:</strong> Los documentos e imágenes que nos envíes se usan únicamente para realizar tu impresión o trabajo solicitado.</li>
-            <li><strong>Formas de pago:</strong> Aceptamos <strong>SINPE Móvil</strong> y <strong>Efectivo</strong>.</li>
-          </ul>
-        </section>
-
-        <section class="legal-block">
-          <h4>2. Privacidad y Uso de tus Datos</h4>
-          <p>Los datos que escribes en el formulario o en el asistente (nombre, teléfono, correo y detalles del pedido) se utilizan únicamente para preparar, cotizar y entregarte tu pedido. No compartimos ni vendemos tu información con terceros.</p>
-        </section>
-
-        <section class="legal-block">
-          <h4>3. Política de Cookies y Guardado en el Navegador</h4>
-          <ul>
-            <li><strong>Cookies necesarias:</strong> Permiten recordar si ya aceptaste este aviso, mantener el tamaño de letra cómoda y proteger los formularios contra envíos automáticos indebidos.</li>
-            <li><strong>Sin rastreo publicitario:</strong> Esta página no utiliza cookies de publicidad ni rastreadores comerciales.</li>
-            <li><strong>Cambiar tu preferencia:</strong> Puedes revisar o cambiar tu preferencia de cookies en cualquier momento desde el enlace <em>Privacidad y Cookies</em> al final de la página.</li>
-          </ul>
-        </section>
-      </div>
-      <div class="legal-modal-footer">
-        <button type="button" class="btn btn-primary btn-sm" id="confirmLegalModalBtn">¡Entendido!</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Botón flotante de WhatsApp -->
+  <!-- Botón flotante de WhatsApp Bazar Copi Art -->
   <a
-    href="https://wa.me/50664760290?text=Hola%20Bazar%20Copi%20Art%2C%20tengo%20una%20consulta%20o%20pedido."
+    href="https://wa.me/50664760290?text=Hola%20Bazar%20Copi%20Art%2C%20me%20gustar%C3%ADa%20hacer%20una%20consulta."
     target="_blank"
     rel="noopener noreferrer"
     class="whatsapp-float"
@@ -783,7 +819,382 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.03 2a9.97 9.97 0 0 0-8.46 15.27L2 22l4.86-1.54A9.97 9.97 0 1 0 12.03 2Zm5.8 14.12c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.2-4.96-4.4-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.83 2.04.9 2.19.08.15.13.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.14 1.01 2.1 1.33 2.4 1.48.3.15.47.12.65-.08.17-.2.74-.86.94-1.16.2-.29.4-.24.67-.14.27.1 1.73.82 2.03.96.3.15.5.22.57.34.07.12.07.7-.17 1.38Z"/></svg>
   </a>
 
+  <!-- ================= MODAL DE ADMINISTRACIÓN / CRM COMPLETO ================= -->
+  <div class="admin-modal-overlay" id="adminModalOverlay" hidden>
+    <div class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+      <div class="admin-modal-header">
+        <div class="admin-modal-brand">
+          <img src="logo.png" alt="Bazar Copi Art" width="46" height="46" loading="lazy" decoding="async" class="admin-modal-logo" />
+          <div>
+            <h2 id="adminModalTitle">Panel de Administración · BAZAR COPI ART</h2>
+            <p>Control integral de ventas, pedidos, inventario, clientes, máquinas, crisis y reportes</p>
+          </div>
+        </div>
+        <button type="button" class="admin-close-btn" id="closeAdminBtn" aria-label="Cerrar panel">&times;</button>
+      </div>
+
+      <!-- Vista 1: Login -->
+      <div class="admin-login-view" id="adminLoginView">
+        <form id="adminLoginForm" class="admin-login-form">
+          <p class="admin-login-desc">Ingresa tus credenciales de administración para acceder al control interno del negocio.</p>
+          <div class="form-group">
+            <label for="adminUser">Usuario</label>
+            <input type="text" id="adminUser" placeholder="Ej. admin o copiart" autocomplete="username" required />
+          </div>
+          <div class="form-group">
+            <label for="adminPass">Contraseña</label>
+            <input type="password" id="adminPass" placeholder="Ingresa tu contraseña" autocomplete="current-password" required />
+          </div>
+          <p class="admin-login-error" id="adminLoginError" role="alert"></p>
+          <button type="submit" class="btn btn-primary btn-block">Ingresar al Panel</button>
+        </form>
+      </div>
+
+      <!-- Vista 2: Dashboard Backstage Completo -->
+      <div class="admin-dashboard-view" id="adminDashboardView" hidden>
+        <div class="admin-topbar">
+          <div class="admin-kpis" id="adminKpis"></div>
+          <div class="admin-topbar-actions">
+            <button type="button" class="btn btn-outline btn-sm" id="exportAdminCsvBtn">Exportar CSV</button>
+            <button type="button" class="btn btn-sm btn-admin-logout" id="adminLogoutBtn">Cerrar sesión</button>
+          </div>
+        </div>
+
+        <div class="admin-tabs" role="tablist" aria-label="Secciones del panel administrativo">
+          <button type="button" class="admin-tab active" data-atab="registros">Ventas y Pedidos</button>
+          <button type="button" class="admin-tab" data-atab="inventario">Inventario</button>
+          <button type="button" class="admin-tab" data-atab="clientes">Clientes (CRM)</button>
+          <button type="button" class="admin-tab" data-atab="maquinas">Máquinas</button>
+          <button type="button" class="admin-tab" data-atab="quejas">Seguimiento y Crisis</button>
+          <button type="button" class="admin-tab" data-atab="satisfaccion">Satisfacción (CX)</button>
+          <button type="button" class="admin-tab" data-atab="reportes">Reportes y Seguridad</button>
+        </div>
+
+        <!-- Tab 1: Ventas y Pedidos -->
+        <div class="admin-panel active" id="adminPanel-registros">
+          <div class="admin-toolbar">
+            <input type="search" id="adminSearchInput" class="admin-search" placeholder="Buscar por código, cliente, teléfono, servicio o estado..." />
+            <select id="adminStatusFilter" class="admin-filter-select" aria-label="Filtrar por estado">
+              <option value="all">Todos los estados</option>
+              <option value="Pendiente">Pendiente</option>
+              <option value="En Proceso">En Proceso</option>
+              <option value="Listo para Retiro">Listo para Retiro</option>
+              <option value="Apartado 50%">Apartado 50%</option>
+              <option value="Pagado">Pagado</option>
+              <option value="Entregado">Entregado</option>
+              <option value="Cancelado">Cancelado</option>
+            </select>
+            <button type="button" class="btn btn-primary btn-sm" id="toggleNewOrderRowBtn">+ Nueva venta / pedido</button>
+          </div>
+
+          <form id="adminNewOrderForm" class="admin-inline-form" hidden>
+            <input type="text" id="newOrderName" placeholder="Nombre del cliente" required />
+            <input type="text" id="newOrderPhone" placeholder="Teléfono (ej. 8888-8888)" required />
+            <input type="email" id="newOrderEmail" placeholder="Correo (opcional)" />
+            <input type="text" id="newOrderCategory" placeholder="Servicio o producto" required />
+            <input type="text" id="newOrderDetails" placeholder="Cantidad, B/N o color, detalles..." required />
+            <input type="number" id="newOrderPrice" placeholder="Total ₡ (ej. 2500)" min="0" step="5" />
+            <input type="number" id="newOrderAbono" placeholder="Abonado ₡ (ej. 2500)" min="0" step="5" />
+            <select id="newOrderPay">
+              <option value="SINPE Móvil">SINPE Móvil</option>
+              <option value="Efectivo">Efectivo</option>
+              <option value="Por definir">Por definir</option>
+            </select>
+            <select id="newOrderStatus">
+              <option value="Pendiente">Pendiente</option>
+              <option value="En Proceso">En Proceso</option>
+              <option value="Listo para Retiro">Listo para Retiro</option>
+              <option value="Apartado 50%">Apartado 50%</option>
+              <option value="Pagado">Pagado</option>
+              <option value="Entregado">Entregado</option>
+            </select>
+            <button type="submit" class="btn btn-whatsapp btn-sm">Guardar</button>
+          </form>
+
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Código / Fecha</th>
+                  <th>Cliente</th>
+                  <th>Servicio / Detalle</th>
+                  <th>Total / Abono / Saldo</th>
+                  <th>Pago / Retiro</th>
+                  <th>Origen</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="adminOrdersBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 2: Inventario y Precios (Propio de Bazar Copi Art) -->
+        <div class="admin-panel" id="adminPanel-inventario">
+          <div class="admin-toolbar">
+            <input type="search" id="adminInvSearchInput" class="admin-search" placeholder="Buscar producto, SKU, categoría o proveedor..." />
+            <select id="adminInvCatFilter" class="admin-filter-select" aria-label="Filtrar categoría de inventario">
+              <option value="all">Todas las categorías</option>
+              <option value="Impresión">Impresión</option>
+              <option value="Copiado">Copiado</option>
+              <option value="Negocios">Negocios</option>
+              <option value="Papelería">Papelería</option>
+              <option value="Regalos">Regalos</option>
+              <option value="Insumos">Insumos</option>
+            </select>
+            <button type="button" class="btn btn-primary btn-sm" id="toggleNewInvRowBtn">+ Agregar ítem</button>
+          </div>
+
+          <form id="adminNewInvForm" class="admin-inline-form" hidden>
+            <input type="text" id="newInvName" placeholder="Producto o servicio" required />
+            <select id="newInvCategory">
+              <option value="Papelería">Papelería</option>
+              <option value="Regalos">Regalos</option>
+              <option value="Impresión">Impresión</option>
+              <option value="Copiado">Copiado</option>
+              <option value="Negocios">Negocios</option>
+              <option value="Insumos">Insumos</option>
+            </select>
+            <input type="number" id="newInvStock" placeholder="Stock actual" min="0" required />
+            <input type="number" id="newInvMin" placeholder="Stock mínimo" min="0" required />
+            <input type="text" id="newInvUnit" placeholder="Unidad (uds, hojas...)" required />
+            <input type="number" id="newInvCost" placeholder="Costo ₡" min="0" required />
+            <input type="number" id="newInvPrice" placeholder="Precio venta ₡" min="0" required />
+            <button type="submit" class="btn btn-whatsapp btn-sm">Guardar</button>
+          </form>
+
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Código / SKU</th>
+                  <th>Producto / Servicio</th>
+                  <th>Categoría</th>
+                  <th>Existencia</th>
+                  <th>Estado Stock</th>
+                  <th>Costo / Venta</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="adminInvBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 3: Clientes (CRM) -->
+        <div class="admin-panel" id="adminPanel-clientes">
+          <div class="admin-toolbar">
+            <p class="admin-panel-note">Directorio de clientes con código único (CA), preferencias de compra, segmento y control anti-duplicados por teléfono.</p>
+            <button type="button" class="btn btn-primary btn-sm" id="toggleNewClientRowBtn">+ Nuevo cliente</button>
+          </div>
+
+          <form id="adminNewClientForm" class="admin-inline-form" hidden>
+            <input type="text" id="newClientName" placeholder="Nombre completo" required />
+            <input type="text" id="newClientPhone" placeholder="Teléfono (ej. 8888-1111)" required />
+            <input type="text" id="newClientEmail" placeholder="Correo o perfil (ej. maria@cr.com)" />
+            <select id="newClientChannel">
+              <option value="WhatsApp">WhatsApp</option>
+              <option value="Tienda Física">Tienda Física</option>
+              <option value="Redes Sociales">Redes Sociales</option>
+              <option value="Correo">Correo</option>
+            </select>
+            <select id="newClientPay">
+              <option value="SINPE Móvil">SINPE Móvil</option>
+              <option value="Efectivo">Efectivo</option>
+            </select>
+            <input type="text" id="newClientPrefs" placeholder="Preferencias (ej. Folletos docentes)" />
+            <select id="newClientSegment">
+              <option value="Nuevo">Nuevo</option>
+              <option value="Frecuente">Frecuente</option>
+              <option value="En riesgo">En riesgo</option>
+            </select>
+            <button type="submit" class="btn btn-whatsapp btn-sm">Guardar</button>
+          </form>
+
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Código</th>
+                  <th>Cliente / Notas</th>
+                  <th>Teléfono / Correo</th>
+                  <th>Canal / Pago</th>
+                  <th>Preferencias</th>
+                  <th>Segmento</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="adminClientsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 4: Máquinas y Equipos (Propio de Bazar Copi Art) -->
+        <div class="admin-panel" id="adminPanel-maquinas">
+          <div class="admin-toolbar">
+            <p class="admin-panel-note">Control operativo de fotocopiadoras, impresoras a color, emplasticadora térmica, guillotina y estación de caja.</p>
+            <button type="button" class="btn btn-primary btn-sm" id="toggleNewMachineRowBtn">+ Agregar máquina</button>
+          </div>
+
+          <form id="adminNewMachineForm" class="admin-inline-form" hidden>
+            <input type="text" id="newMachineName" placeholder="Nombre del equipo" required />
+            <input type="text" id="newMachineModel" placeholder="Modelo / Tipo" required />
+            <input type="number" id="newMachineMeter" placeholder="Contador páginas/usos" min="0" />
+            <input type="text" id="newMachineSupply" placeholder="Nivel tóner/tinta (ej. Tóner 90%)" required />
+            <select id="newMachineStatus">
+              <option value="Operativa">Operativa</option>
+              <option value="Requiere Insumo">Requiere Insumo</option>
+              <option value="En Mantenimiento">En Mantenimiento</option>
+            </select>
+            <button type="submit" class="btn btn-whatsapp btn-sm">Guardar</button>
+          </form>
+
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Código</th>
+                  <th>Equipo / Modelo</th>
+                  <th>Contador</th>
+                  <th>Insumo / Tóner / Tinta</th>
+                  <th>Últ. Revisión</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="adminMachinesBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 5: Seguimiento y Crisis Multicanal -->
+        <div class="admin-panel" id="adminPanel-quejas">
+          <div class="admin-crisis-playbook">
+            <h3 class="admin-subhead">Protocolo Oficial de Atención ante 4 Crisis Críticas (Reto Multicanal)</h3>
+            <div class="crisis-selector" role="tablist" aria-label="Seleccionar crisis crítica">
+              <button type="button" class="crisis-tab active" data-crisis="viral" role="tab" aria-selected="true">
+                <span class="crisis-num">01</span>
+                <span>Video viral contra la empresa</span>
+              </button>
+              <button type="button" class="crisis-tab" data-crisis="asistente" role="tab" aria-selected="false">
+                <span class="crisis-num">02</span>
+                <span>Respuesta inapropiada del asistente</span>
+              </button>
+              <button type="button" class="crisis-tab" data-crisis="datos" role="tab" aria-selected="false">
+                <span class="crisis-num">03</span>
+                <span>Filtración de base de datos</span>
+              </button>
+              <button type="button" class="crisis-tab" data-crisis="proveedor" role="tab" aria-selected="false">
+                <span class="crisis-num">04</span>
+                <span>Proveedor clave dejó de operar</span>
+              </button>
+            </div>
+            <div class="crisis-workspace" id="crisisWorkspace"></div>
+          </div>
+
+          <div class="admin-toolbar" style="margin-top: 22px;">
+            <p class="admin-panel-note">Registro y seguimiento de quejas, encargos pendientes y casos multicanal (WhatsApp, Correo Electrónico y Redes Sociales).</p>
+            <button type="button" class="btn btn-primary btn-sm" id="toggleNewCrisisRowBtn">+ Registrar caso</button>
+          </div>
+
+          <form id="adminNewCrisisForm" class="admin-inline-form" hidden>
+            <input type="text" id="newCrisisClient" placeholder="Cliente / Usuario" required />
+            <select id="newCrisisType">
+              <option value="Video viral contra la empresa">1. Video viral contra la empresa</option>
+              <option value="Respuesta inapropiada del asistente">2. Respuesta inapropiada del asistente</option>
+              <option value="Filtración de base de datos">3. Filtración de base de datos</option>
+              <option value="Proveedor clave dejó de operar">4. Proveedor clave dejó de operar</option>
+              <option value="Saldo pendiente / Encargo personalizado">Saldo pendiente / Encargo personalizado</option>
+            </select>
+            <select id="newCrisisChannel">
+              <option value="WhatsApp">WhatsApp</option>
+              <option value="Correo Electrónico">Correo Electrónico</option>
+              <option value="Redes Sociales">Redes Sociales</option>
+            </select>
+            <input type="text" id="newCrisisSummary" placeholder="Detalle y acción siguiente" required />
+            <button type="submit" class="btn btn-whatsapp btn-sm">Registrar</button>
+          </form>
+
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>ID / Fecha</th>
+                  <th>Cliente / Canal</th>
+                  <th>Tipo de Caso / Crisis</th>
+                  <th>Detalle y Acción Siguiente</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="adminCrisisBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 6: Satisfacción (CX) -->
+        <div class="admin-panel" id="adminPanel-satisfaccion">
+          <div class="admin-toolbar">
+            <p class="admin-panel-note">Encuestas de satisfacción post-retiro (escala 1 a 5 estrellas) e indicador de recompra en Bazar Copi Art.</p>
+            <button type="button" class="btn btn-primary btn-sm" id="toggleNewSatRowBtn">+ Registrar opinión</button>
+          </div>
+
+          <form id="adminNewSatForm" class="admin-inline-form" hidden>
+            <input type="text" id="newSatClient" placeholder="Nombre del cliente" required />
+            <select id="newSatRating">
+              <option value="5">5 — Excelente</option>
+              <option value="4">4 — Muy buena</option>
+              <option value="3">3 — Regular</option>
+              <option value="2">2 — Mejorable</option>
+              <option value="1">1 — Deficiente</option>
+            </select>
+            <input type="text" id="newSatComment" placeholder="Comentario sobre el servicio o producto" required />
+            <select id="newSatRebuy">
+              <option value="Sí">¿Volvería? Sí</option>
+              <option value="No">¿Volvería? No</option>
+            </select>
+            <button type="submit" class="btn btn-whatsapp btn-sm">Guardar</button>
+          </form>
+
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>ID / Fecha</th>
+                  <th>Cliente</th>
+                  <th>Calificación</th>
+                  <th>Comentario</th>
+                  <th>¿Volvería a comprar?</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="adminSatBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 7: Reportes, Plantillas WhatsApp y Seguridad -->
+        <div class="admin-panel" id="adminPanel-reportes">
+          <div id="adminReportsGrid" class="admin-reports-grid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= AVISO DE COOKIES ================= -->
+  <aside class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Aviso de cookies" hidden>
+    <div class="cookie-banner-content">
+      <p>
+        Usamos almacenamiento local esencial para guardar tu borrador de pedido y cookies analíticas opcionales para mejorar tu experiencia en Bazar Copi Art. Consulta nuestra <a href="privacidad.html">Política de Privacidad</a>.
+      </p>
+      <div class="cookie-banner-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="cookieEssentialBtn">Solo esenciales</button>
+        <button type="button" class="btn btn-primary btn-sm" id="cookieAcceptBtn">Aceptar</button>
+      </div>
+    </div>
+  </aside>
+
   <script src="script.js" defer></script>
-  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
