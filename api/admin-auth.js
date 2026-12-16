@@ -18,16 +18,23 @@ const MAX_ATTEMPTS = 5;
 const failedAttempts = new Map();
 const EPHEMERAL_SECRET = crypto.randomBytes(32).toString("hex");
 
-// Hashes SHA-256 por defecto cuando no se define ADMIN_PASS_SHA256 ni ADMIN_PASSWORD:
-//   - "copiart2026"  -> 86f13d9cc902f4d2823e65a37ebe589185e23654095815a29a2db9407316700a
-//   - "CopiArt2026!" -> 2027c84f698b198e42d9607ad7cf1202669c2f0fd3eecdb1322407be6dd81fa2
+// Hashes SHA-256 aceptados por defecto cuando no se define ADMIN_PASS_SHA256 ni ADMIN_PASSWORD:
+//   - "CopiArt2026!"  -> 2027c84f698b198e42d9607ad7cf1202669c2f0fd3eecdb1322407be6dd81fa2
+//   - "copiart2026"   -> 86f13d9cc902f4d2823e65a37ebe589185e23654095815a29a2db9407316700a
+//   - "angelmoon2026" -> 0d8bc232cb7ff70ac318871a6ba2a9a846d7c6f8cbba3041b24a56c03fe1df7a
 const DEFAULT_PASS_HASHES = [
-  "86f13d9cc902f4d2823e65a37ebe589185e23654095815a29a2db9407316700a",
   "2027c84f698b198e42d9607ad7cf1202669c2f0fd3eecdb1322407be6dd81fa2",
+  "86f13d9cc902f4d2823e65a37ebe589185e23654095815a29a2db9407316700a",
+  "0d8bc232cb7ff70ac318871a6ba2a9a846d7c6f8cbba3041b24a56c03fe1df7a",
 ];
 
 function getSessionSecret() {
-  return process.env.ADMIN_SESSION_SECRET || process.env.WHATSAPP_APP_SECRET || EPHEMERAL_SECRET;
+  return (
+    process.env.ADMIN_SESSION_SECRET ||
+    process.env.ADMIN_AUTH_SECRET ||
+    process.env.WHATSAPP_APP_SECRET ||
+    EPHEMERAL_SECRET
+  );
 }
 
 function sha256Hex(value) {

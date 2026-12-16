@@ -66,24 +66,25 @@ bazar-copi-art/
 - **Ubicación Interactiva (`#ubicacion`)**: Mapa embebido de Google Maps en Asturias, San Juan, San José y botón de copiado rápido de dirección.
 
 ### 2. Panel de Administración / CRM Interno (Botón `Admin` en la Barra Superior)
-Modal protegido mediante autenticación en servidor (`POST /api/admin-auth`) que concentra toda la operación del negocio en **7 pestañas**:
-1. **Ventas y Pedidos**: Buscador en vivo, filtro por estado (`Pendiente`, `En Proceso`, `Listo para Retiro`, `Apartado 50%`, `Pagado`, `Entregado`, `Cancelado`), cálculo automático de total/abono/saldo en colones (`₡`), aviso por WhatsApp al cliente y alta manual.
-2. **Inventario**: Las 15 líneas de productos, servicios e insumos de Bazar Copi Art con ajuste rápido `+` / `-`, alertas automáticas de *Stock Bajo* y registro de nuevos ítems.
-3. **Clientes (CRM)**: Fichas con código `CA001+`, preferencias, método de pago, segmentación (`Frecuente`, `Nuevo`, `En riesgo`) y control anti-duplicados por teléfono.
-4. **Máquinas**: Estado operativo, contador de páginas/usos y nivel de tóner/tinta de fotocopiadoras, impresora color, emplasticadora, guillotina y estación de caja.
-5. **Seguimiento y Crisis (Fase 5 — Reto Multicanal)**:
-   - Playbook interactivo de las **4 Crisis Críticas**: *01 Video viral contra la empresa*, *02 Respuesta inapropiada del asistente*, *03 Filtración de base de datos* y *04 Proveedor clave dejó de operar*.
+Modal protegido mediante autenticación en servidor (`POST /api/admin-auth`) que concentra toda la operación del negocio en **8 pestañas**:
+1. **Resumen (Dashboard Ejecutivo)**: Panorama general en vivo con tarjetas financieras, barras visuales de cobranza y canales de pago (`SINPE Móvil` vs. `Efectivo`), panel de **Atención Prioritaria de Hoy** (alertas de pedidos en curso, saldos por cobrar, stock bajo y estado de equipos), accesos rápidos de 1 clic y tabla de pedidos recientes.
+2. **Ventas y Pedidos**: Buscador en vivo, filtro por estado (`Pendiente`, `En Proceso`, `Listo para Retiro`, `Apartado 50%`, `Pagado`, `Entregado`, `Cancelado`), cálculo automático de total/abono/saldo en colones (`₡`), aviso por WhatsApp al cliente y alta manual.
+3. **Inventario**: Las 15 líneas de productos, servicios e insumos de Bazar Copi Art con ajuste rápido `+` / `-`, alertas automáticas de *Stock Bajo* y registro de nuevos ítems.
+4. **Clientes (CRM)**: Fichas con código `CA001+`, preferencias, método de pago, segmentación (`Frecuente`, `Nuevo`, `En riesgo`) y control anti-duplicados por teléfono.
+5. **Máquinas**: Estado operativo, contador de páginas/usos y nivel de tóner/tinta de fotocopiadoras, impresora color, emplasticadora, guillotina y estación de caja.
+6. **Control de Crisis**:
+   - Playbook interactivo de comunicación ante situaciones críticas (*Video viral*, *Respuesta del asistente*, *Seguridad de datos* y *Contingencia de proveedor*).
    - **3 guiones oficiales listos para copiar** por canal (**WhatsApp**, **Correo Electrónico ≤120 palabras** y **Redes Sociales**), simulación directa en el asistente y tabla de seguimiento de casos.
-6. **Satisfacción (CX)**: Registro de calificaciones post-entrega (1 a 5 estrellas) e indicador de intención de recompra.
-7. **Reportes y Seguridad**: Balance financiero en vivo, estado de seguridad del servidor, plantillas listas para WhatsApp Business (*Bienvenida* y *Ausencia*) y botón **Exportar CSV** compatible con Microsoft Excel (UTF-8 BOM).
+7. **Satisfacción (CX)**: Registro de calificaciones post-entrega (1 a 5 estrellas) e indicador de intención de recompra.
+8. **Reportes y Seguridad**: Balance financiero en vivo, estado de seguridad del servidor, plantillas listas para WhatsApp Business (*Bienvenida* y *Ausencia*) y botón **Exportar CSV** compatible con Microsoft Excel (UTF-8 BOM).
 
 ---
 
 ## Credenciales y Variables de Entorno en Vercel
 
-Por defecto (si no se configuran variables de entorno personalizadas), el panel `Admin` acepta:
-- **Usuario:** `admin`, `administradora` o `copiart`
-- **Contraseña:** `copiart2026` (también compatible con `CopiArt2026!`)
+Por defecto (si no se configuran variables de entorno personalizadas), el panel `Admin` conserva las credenciales del negocio:
+- **Usuario:** `copiart` (también acepta `admin` o `administradora`)
+- **Contraseña:** `CopiArt2026!` (también acepta `copiart2026`)
 
 Para producción en **Vercel**, puedes configurar en *Settings → Environment Variables*:
 

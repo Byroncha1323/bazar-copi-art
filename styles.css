@@ -52,10 +52,6 @@ html {
   scroll-padding-top: 84px;
 }
 
-html.large-text {
-  font-size: 114%;
-}
-
 .skip-link {
   position: absolute;
   left: -9999px;
@@ -179,14 +175,6 @@ ul {
 .btn-admin:hover {
   background-color: var(--brand-plum-dark);
   border-color: var(--brand-plum-dark);
-}
-
-.nav-a11y-btn {
-  white-space: nowrap;
-  flex-shrink: 0;
-  border-color: var(--border-soft);
-  color: var(--brand-plum);
-  padding-inline: 12px;
 }
 
 .icon {
@@ -844,7 +832,7 @@ ul {
   color: var(--brand-plum);
 }
 
-/* ================= FASE 5: GESTIÓN DE CRISIS Y MULTICANALIDAD ================= */
+/* ================= CONTROL DE CRISIS Y COMUNICACIÓN MULTICANAL ================= */
 .crisis-selector {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -2044,6 +2032,185 @@ ul {
   color: #b91c1c;
 }
 
+/* ================= DASHBOARD EJECUTIVO DE RESUMEN (ADMIN) ================= */
+.exec-quick-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  background: linear-gradient(135deg, var(--bg-tint), #ffffff);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  margin-bottom: 18px;
+}
+
+.exec-quick-title strong {
+  display: block;
+  font-size: 0.96rem;
+  color: var(--brand-plum);
+}
+
+.exec-quick-title span {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.exec-quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.exec-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.exec-stat-card {
+  background-color: var(--bg-main);
+  border: 1px solid var(--border-soft);
+  border-top: 3.5px solid var(--brand-plum);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.exec-stat-card.is-gold {
+  border-top-color: var(--accent-gold);
+}
+
+.exec-stat-card.is-green {
+  border-top-color: var(--whatsapp);
+}
+
+.exec-stat-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.exec-stat-value {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--brand-plum);
+}
+
+.exec-stat-sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.exec-split-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.exec-panel-box {
+  background-color: var(--bg-main);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+}
+
+.exec-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.exec-panel-head h3 {
+  font-size: 0.98rem;
+  color: var(--brand-plum);
+}
+
+.exec-bar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.exec-bar-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.83rem;
+  margin-bottom: 5px;
+}
+
+.exec-bar-top strong {
+  color: var(--brand-plum);
+}
+
+.exec-bar-track {
+  width: 100%;
+  height: 9px;
+  background-color: #ebe2e7;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.exec-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--brand-plum), var(--accent-gold));
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.exec-bar-fill.is-green {
+  background: linear-gradient(90deg, var(--whatsapp), #22c55e);
+}
+
+.exec-alert-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.exec-alert-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  border-left: 3.5px solid var(--accent-gold);
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+}
+
+.exec-alert-item.is-ok {
+  border-left-color: var(--whatsapp);
+}
+
+.exec-alert-item.is-warn {
+  border-left-color: #d97706;
+}
+
+.exec-alert-text strong {
+  color: var(--brand-plum);
+  display: block;
+  font-size: 0.85rem;
+}
+
+.exec-alert-text span {
+  color: var(--text-muted);
+  font-size: 0.79rem;
+}
+
 .admin-reports-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -2172,8 +2339,13 @@ ul {
   }
 
   .crisis-channels-grid,
-  .wa-templates-grid {
+  .wa-templates-grid,
+  .exec-split-grid {
     grid-template-columns: 1fr;
+  }
+
+  .exec-summary-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
@@ -2209,7 +2381,8 @@ ul {
   .rules-grid,
   .price-list-cols,
   .crisis-selector,
-  .admin-reports-grid {
+  .admin-reports-grid,
+  .exec-summary-grid {
     grid-template-columns: 1fr;
   }
 

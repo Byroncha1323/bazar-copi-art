@@ -6,7 +6,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const WHATSAPP_PHONE = "50664760290";
   const WHATSAPP_BASE_URL = `https://wa.me/${WHATSAPP_PHONE}`;
   const STORAGE_ORDER_KEY = "bazar_copi_art_saved_order_v2";
-  const LARGE_TEXT_KEY = "bazar_copi_art_large_text_v1";
   const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   /**
@@ -97,37 +96,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  /* 1. Año actual en el footer y accesibilidad Aa+ */
+  /* 1. Año actual en el footer */
   const yearEl = document.getElementById("currentYear");
   if (yearEl) {
     yearEl.textContent = new Date().getFullYear();
-  }
-
-  const a11yToggle = document.getElementById("a11yFontToggle");
-  function applyLargeText(enabled) {
-    document.documentElement.classList.toggle("large-text", enabled);
-    if (a11yToggle) {
-      a11yToggle.setAttribute("aria-pressed", String(enabled));
-      a11yToggle.textContent = enabled ? "Aa-" : "Aa+";
-    }
-  }
-  try {
-    if (localStorage.getItem(LARGE_TEXT_KEY) === "1") {
-      applyLargeText(true);
-    }
-  } catch {
-    // Ignorar
-  }
-  if (a11yToggle) {
-    a11yToggle.addEventListener("click", () => {
-      const next = !document.documentElement.classList.contains("large-text");
-      try {
-        localStorage.setItem(LARGE_TEXT_KEY, next ? "1" : "0");
-      } catch {
-        // Ignorar
-      }
-      applyLargeText(next);
-    });
   }
 
   /* 2. Menú móvil */
@@ -1036,13 +1008,13 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  /* 9. Protocolo Interno ante 4 Crisis Críticas y Estrategia Multicanal */
+  /* 9. Control de Crisis y Respuesta Multicanal */
   const crisisTabs = document.querySelectorAll(".crisis-tab");
   const crisisWorkspace = document.getElementById("crisisWorkspace");
 
   const CRISIS_DATA = {
     viral: {
-      badge: "Crisis 01 · Reputación Digital",
+      badge: "Reputación Digital",
       strategy: "Disculpa breve, empatía sin confrontar y solución con plazo < 24 h",
       title: "Video viral contra la empresa",
       complaint:
@@ -1078,7 +1050,7 @@ document.addEventListener("DOMContentLoaded", () => {
       ],
     },
     asistente: {
-      badge: "Crisis 02 · Atención Automatizada",
+      badge: "Atención Automatizada",
       strategy: "Disculpa humana inmediata + escalado personal antes de las 4:30 p. m.",
       title: "Respuesta inapropiada del asistente",
       complaint:
@@ -1114,7 +1086,7 @@ document.addEventListener("DOMContentLoaded", () => {
       ],
     },
     datos: {
-      badge: "Crisis 03 · Privacidad y Archivos",
+      badge: "Privacidad y Archivos",
       strategy: "Transparencia, confidencialidad de archivos y acción técnica verificable",
       title: "Filtración de base de datos",
       complaint:
@@ -1150,7 +1122,7 @@ document.addEventListener("DOMContentLoaded", () => {
       ],
     },
     proveedor: {
-      badge: "Crisis 04 · Cadena de Suministro",
+      badge: "Cadena de Suministro",
       strategy: "Proveedor alterno activo y respaldo 100% del encargo o abono del 50%",
       title: "Proveedor clave dejó de operar",
       complaint:
@@ -1637,6 +1609,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const adminLoginError = document.getElementById("adminLoginError");
   const adminLogoutBtn = document.getElementById("adminLogoutBtn");
   const adminKpis = document.getElementById("adminKpis");
+  const adminExecDashboard = document.getElementById("adminExecDashboard");
   const adminOrdersBody = document.getElementById("adminOrdersBody");
   const adminInvBody = document.getElementById("adminInvBody");
   const adminClientsBody = document.getElementById("adminClientsBody");
@@ -1742,15 +1715,269 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (adminKpis) {
       adminKpis.innerHTML = `
-        <div class="admin-kpi-pill"><strong>${formatColones(totalSales)}</strong><span>Ventas Registradas</span></div>
+        <div class="admin-kpi-pill"><strong>${formatColones(totalSales)}</strong><span>Ventas Activas</span></div>
         <div class="admin-kpi-pill"><strong>${formatColones(pendingBalance)}</strong><span>Saldo por Cobrar</span></div>
         <div class="admin-kpi-pill"><strong>${orders.length}</strong><span>Pedidos</span></div>
         <div class="admin-kpi-pill"><strong>${lowStockCount}</strong><span>Alertas Stock</span></div>
         <div class="admin-kpi-pill"><strong>${opMachines}/${machines.length}</strong><span>Máquinas OK</span></div>
         <div class="admin-kpi-pill"><strong>${clients.length}</strong><span>Clientes CRM</span></div>
-        <div class="admin-kpi-pill"><strong>${crisisPendientes}</strong><span>Casos Abiertos</span></div>
         <div class="admin-kpi-pill"><strong>${avgRating}/5</strong><span>Satisfacción CX</span></div>
       `;
+    }
+
+    /* Tab 0: Resumen Ejecutivo (Dashboard Principal) */
+    if (adminExecDashboard) {
+      const collectionPct = totalSales > 0 ? Math.min(100, Math.round((totalCollected / totalSales) * 100)) : 0;
+      const sinpeSales = activeOrders
+        .filter((o) => String(o.pay || "").toLowerCase().includes("sinpe"))
+        .reduce((sum, o) => sum + (Number(o.price) || 0), 0);
+      const cashSales = Math.max(0, totalSales - sinpeSales);
+      const sinpePct = totalSales > 0 ? Math.round((sinpeSales / totalSales) * 100) : 0;
+      const cashPct = totalSales > 0 ? Math.max(0, 100 - sinpePct) : 0;
+
+      const inProgressOrders = activeOrders.filter(
+        (o) => o.status === "Pendiente" || o.status === "En Proceso" || o.status === "Listo para Retiro" || o.status === "Apartado 50%"
+      );
+      const completedOrdersCount = activeOrders.filter(
+        (o) => o.status === "Entregado" || o.status === "Pagado"
+      ).length;
+      const completionPct = activeOrders.length > 0 ? Math.round((completedOrdersCount / activeOrders.length) * 100) : 0;
+
+      // Categoría con mayor facturación
+      const catTotals = {};
+      activeOrders.forEach((o) => {
+        const key = o.category || "General";
+        catTotals[key] = (catTotals[key] || 0) + (Number(o.price) || 0);
+      });
+      const topCatEntry = Object.entries(catTotals).sort((a, b) => b[1] - a[1])[0];
+      const topCategoryLabel = topCatEntry
+        ? `${topCatEntry[0]} (${formatColones(topCatEntry[1])})`
+        : "Sin ventas registradas";
+
+      // Alertas accionables inteligentes
+      const lowStockItems = inventory.filter((i) => Number(i.stock) <= Number(i.minStock));
+      const nonOpMachines = machines.filter((m) => m.status !== "Operativa");
+      const alerts = [];
+
+      if (inProgressOrders.length > 0) {
+        alerts.push({
+          tone: "is-warn",
+          title: `${inProgressOrders.length} pedido(s) en curso o listos para retiro`,
+          sub: `Incluye encargos pendientes de entrega o preparación en tienda.`,
+          tab: "registros",
+          cta: "Ver pedidos →",
+        });
+      }
+      if (pendingBalance > 0) {
+        alerts.push({
+          tone: "is-warn",
+          title: `${formatColones(pendingBalance)} pendientes por cobrar`,
+          sub: `Saldos de apartados del 50% o pedidos por liquidar contra retiro.`,
+          tab: "registros",
+          cta: "Revisar cobros →",
+        });
+      }
+      if (lowStockItems.length > 0) {
+        const names = lowStockItems.slice(0, 2).map((i) => `${i.name} (${i.stock} ${i.unit})`).join(", ");
+        alerts.push({
+          tone: "is-warn",
+          title: `${lowStockItems.length} alerta(s) de inventario bajo`,
+          sub: names,
+          tab: "inventario",
+          cta: "Reponer stock →",
+        });
+      } else {
+        alerts.push({
+          tone: "is-ok",
+          title: "Inventario al día",
+          sub: `Todos los ${inventory.length} productos e insumos superan el mínimo.`,
+          tab: "inventario",
+          cta: "Ver inventario →",
+        });
+      }
+      if (nonOpMachines.length > 0) {
+        alerts.push({
+          tone: "is-warn",
+          title: `${nonOpMachines.length} equipo(s) requieren atención`,
+          sub: nonOpMachines.map((m) => `${m.name}: ${m.status}`).join(" · "),
+          tab: "maquinas",
+          cta: "Ver máquinas →",
+        });
+      } else {
+        alerts.push({
+          tone: "is-ok",
+          title: `${opMachines}/${machines.length} máquinas operativas`,
+          sub: "Fotocopiadora, impresora color, emplasticadora y guillotina listas.",
+          tab: "maquinas",
+          cta: "Ver equipos →",
+        });
+      }
+      if (crisisPendientes > 0) {
+        alerts.push({
+          tone: "is-warn",
+          title: `${crisisPendientes} caso(s) de seguimiento abiertos`,
+          sub: "Revisa respuestas multicanal o recordatorios pendientes.",
+          tab: "quejas",
+          cta: "Control de crisis →",
+        });
+      }
+
+      const recentOrders = orders.slice(0, 4);
+      const recentRowsHTML = recentOrders.length
+        ? recentOrders
+            .map((o) => {
+              const price = Number(o.price) || 0;
+              const saldo = Math.max(0, price - (Number(o.abono) || 0));
+              const waMsg = `Hola ${o.name} ✨, te saludamos de Bazar Copi Art sobre tu pedido ${o.id} (${o.category}). Estado actual: ${o.status}.`;
+              return `
+                <tr>
+                  <td><strong>${escapeHTML(o.id)}</strong><br><small>${escapeHTML(o.date)}</small></td>
+                  <td><strong>${escapeHTML(o.name)}</strong><br><small>${escapeHTML(o.phone)}</small></td>
+                  <td>${escapeHTML(o.category)}<br><small>${escapeHTML(o.details)}</small></td>
+                  <td><strong>${price ? formatColones(price) : "Por cotizar"}</strong>${saldo > 0 ? `<br><small>Saldo: ${formatColones(saldo)}</small>` : ""}</td>
+                  <td><span class="stock-badge ${o.status === "Entregado" || o.status === "Pagado" ? "ok" : "low"}">${escapeHTML(o.status)}</span></td>
+                  <td>
+                    <a href="${buildWhatsAppUrl(waMsg, o.phone)}" target="_blank" rel="noopener noreferrer" class="admin-mini-btn">WhatsApp</a>
+                  </td>
+                </tr>
+              `;
+            })
+            .join("")
+        : `<tr><td colspan="6">Aún no hay pedidos registrados.</td></tr>`;
+
+      adminExecDashboard.innerHTML = `
+        <div class="exec-quick-bar">
+          <div class="exec-quick-title">
+            <strong>Panorama General del Negocio · Bazar Copi Art</strong>
+            <span>Categoría líder actual: ${escapeHTML(topCategoryLabel)}</span>
+          </div>
+          <div class="exec-quick-actions">
+            <button type="button" class="btn btn-primary btn-sm js-exec-action" data-jump="registros" data-open-form="adminNewOrderForm">+ Registrar venta</button>
+            <button type="button" class="btn btn-outline btn-sm js-exec-action" data-jump="inventario" data-open-form="adminNewInvForm">+ Agregar producto</button>
+            <button type="button" class="btn btn-outline btn-sm js-exec-action" data-jump="clientes" data-open-form="adminNewClientForm">+ Nuevo cliente</button>
+          </div>
+        </div>
+
+        <div class="exec-summary-grid">
+          <div class="exec-stat-card is-green">
+            <span class="exec-stat-label">Ventas Activas</span>
+            <strong class="exec-stat-value">${formatColones(totalSales)}</strong>
+            <span class="exec-stat-sub">Cobrado: ${formatColones(totalCollected)} (${collectionPct}%)</span>
+          </div>
+          <div class="exec-stat-card is-gold">
+            <span class="exec-stat-label">Saldo por Cobrar</span>
+            <strong class="exec-stat-value">${formatColones(pendingBalance)}</strong>
+            <span class="exec-stat-sub">${activeOrders.filter((o) => (Number(o.price) || 0) > (Number(o.abono) || 0)).length} pedido(s) con saldo pendiente</span>
+          </div>
+          <div class="exec-stat-card">
+            <span class="exec-stat-label">Flujo de Pedidos</span>
+            <strong class="exec-stat-value">${inProgressOrders.length} en curso</strong>
+            <span class="exec-stat-sub">${entregados} entregado(s) de ${orders.length} totales</span>
+          </div>
+          <div class="exec-stat-card is-green">
+            <span class="exec-stat-label">Clientes y Calidad</span>
+            <strong class="exec-stat-value">★ ${avgRating}/5</strong>
+            <span class="exec-stat-sub">${clients.length} clientes CRM · ${opMachines}/${machines.length} máquinas OK</span>
+          </div>
+        </div>
+
+        <div class="exec-split-grid">
+          <div class="exec-panel-box">
+            <div class="exec-panel-head">
+              <h3>Indicadores de Cobro y Canales de Pago</h3>
+              <button type="button" class="admin-mini-btn js-exec-action" data-jump="reportes">Ver reporte completo →</button>
+            </div>
+            <div class="exec-bar-list">
+              <div>
+                <div class="exec-bar-top">
+                  <span>Efectividad de cobro (${formatColones(totalCollected)} de ${formatColones(totalSales)})</span>
+                  <strong>${collectionPct}%</strong>
+                </div>
+                <div class="exec-bar-track"><div class="exec-bar-fill is-green" style="width: ${collectionPct}%"></div></div>
+              </div>
+              <div>
+                <div class="exec-bar-top">
+                  <span>Ventas por SINPE Móvil (${formatColones(sinpeSales)})</span>
+                  <strong>${sinpePct}%</strong>
+                </div>
+                <div class="exec-bar-track"><div class="exec-bar-fill" style="width: ${sinpePct}%"></div></div>
+              </div>
+              <div>
+                <div class="exec-bar-top">
+                  <span>Ventas en Efectivo (${formatColones(cashSales)})</span>
+                  <strong>${cashPct}%</strong>
+                </div>
+                <div class="exec-bar-track"><div class="exec-bar-fill" style="width: ${cashPct}%"></div></div>
+              </div>
+              <div>
+                <div class="exec-bar-top">
+                  <span>Pedidos pagados o entregados (${completedOrdersCount}/${activeOrders.length})</span>
+                  <strong>${completionPct}%</strong>
+                </div>
+                <div class="exec-bar-track"><div class="exec-bar-fill is-green" style="width: ${completionPct}%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="exec-panel-box">
+            <div class="exec-panel-head">
+              <h3>Atención Prioritaria de Hoy</h3>
+            </div>
+            <div class="exec-alert-list">
+              ${alerts
+                .map(
+                  (a) => `
+                <div class="exec-alert-item ${a.tone}">
+                  <div class="exec-alert-text">
+                    <strong>${escapeHTML(a.title)}</strong>
+                    <span>${escapeHTML(a.sub)}</span>
+                  </div>
+                  <button type="button" class="admin-mini-btn js-exec-action" data-jump="${escapeHTML(a.tab)}">${escapeHTML(a.cta)}</button>
+                </div>
+              `
+                )
+                .join("")}
+            </div>
+          </div>
+        </div>
+
+        <div class="exec-panel-box">
+          <div class="exec-panel-head">
+            <h3>Últimos Pedidos Recientes</h3>
+            <button type="button" class="admin-mini-btn js-exec-action" data-jump="registros">Gestionar todos (${orders.length}) →</button>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Código / Fecha</th>
+                  <th>Cliente</th>
+                  <th>Servicio / Detalle</th>
+                  <th>Monto</th>
+                  <th>Estado</th>
+                  <th>Contacto</th>
+                </tr>
+              </thead>
+              <tbody>${recentRowsHTML}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      adminExecDashboard.querySelectorAll(".js-exec-action").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const jump = btn.getAttribute("data-jump");
+          const formId = btn.getAttribute("data-open-form");
+          if (jump) switchAdminTab(jump);
+          if (formId) {
+            const formEl = document.getElementById(formId);
+            if (formEl) {
+              formEl.hidden = false;
+              formEl.querySelector("input")?.focus();
+            }
+          }
+        });
+      });
     }
 
     /* Tab 1: Ventas y Pedidos */
@@ -2316,13 +2543,19 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  function switchAdminTab(target) {
+    if (!target) return;
+    document.querySelectorAll(".admin-tab").forEach((t) => {
+      t.classList.toggle("active", t.getAttribute("data-atab") === target);
+    });
+    document.querySelectorAll(".admin-panel").forEach((p) => {
+      p.classList.toggle("active", p.id === `adminPanel-${target}`);
+    });
+  }
+
   document.querySelectorAll(".admin-tab").forEach((tab) => {
     tab.addEventListener("click", () => {
-      const target = tab.getAttribute("data-atab");
-      document.querySelectorAll(".admin-tab").forEach((t) => t.classList.remove("active"));
-      document.querySelectorAll(".admin-panel").forEach((p) => p.classList.remove("active"));
-      tab.classList.add("active");
-      document.getElementById(`adminPanel-${target}`)?.classList.add("active");
+      switchAdminTab(tab.getAttribute("data-atab"));
     });
   });
 
