@@ -80,20 +80,16 @@ Modal protegido mediante autenticación en servidor (`POST /api/admin-auth`) que
 
 ---
 
-## Credenciales y Variables de Entorno en Vercel
+## Variables de Entorno en Vercel
 
-Por defecto (si no se configuran variables de entorno personalizadas), el panel `Admin` conserva las credenciales del negocio:
-- **Usuario:** `copiart` (también acepta `admin` o `administradora`)
-- **Contraseña:** `CopiArt2026!` (también acepta `copiart2026`)
-
-Para producción en **Vercel**, puedes configurar en *Settings → Environment Variables*:
+Las credenciales de acceso al panel `Admin` son privadas y se administran exclusivamente desde el servidor en **Vercel** (*Settings → Environment Variables*), sin exponerse en el código público:
 
 | Variable | Descripción |
 | :--- | :--- |
-| `ADMIN_USER` | Usuarios permitidos separados por coma (ej. `admin,copiart`) |
+| `ADMIN_USER` | Usuarios autorizados para el panel administrativo (privado en Vercel) |
 | `ADMIN_PASS_SHA256` | Hash SHA-256 en minúsculas de la contraseña administrativa |
-| `ADMIN_SESSION_SECRET` | Secreto para firmar tokens HMAC-SHA256 de sesión (TTL 8 horas) |
-| `WHATSAPP_VERIFY_TOKEN` | Token de verificación del Webhook en Meta (por defecto `bazar_copi_art_2026`) |
+| `ADMIN_SESSION_SECRET` | Secreto criptográfico para firmar tokens HMAC-SHA256 de sesión (TTL 8 horas) |
+| `WHATSAPP_VERIFY_TOKEN` | Token de verificación del Webhook en Meta for Developers |
 | `WHATSAPP_ACCESS_TOKEN` | Token Bearer de Meta Graph API `v21.0` |
 | `WHATSAPP_PHONE_NUMBER_ID` | ID del número de WhatsApp Cloud API |
 | `WHATSAPP_APP_SECRET` | Secreto de la App de Meta para validar `x-hub-signature-256` |
