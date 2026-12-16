@@ -77,7 +77,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261216v4" />
 </head>
 <body>
   <a href="#contenidoPrincipal" class="skip-link">Saltar al contenido principal</a>
@@ -859,7 +859,7 @@
 
         <div class="admin-tabs" role="tablist" aria-label="Secciones del panel administrativo">
           <button type="button" class="admin-tab active" data-atab="resumen">Resumen</button>
-          <button type="button" class="admin-tab" data-atab="registros">Ventas y Pedidos</button>
+          <button type="button" class="admin-tab" data-atab="registros">Pedidos</button>
           <button type="button" class="admin-tab" data-atab="inventario">Inventario</button>
           <button type="button" class="admin-tab" data-atab="clientes">Clientes (CRM)</button>
           <button type="button" class="admin-tab" data-atab="maquinas">Máquinas</button>
@@ -868,9 +868,39 @@
           <button type="button" class="admin-tab" data-atab="reportes">Reportes y Seguridad</button>
         </div>
 
-        <!-- Tab 0: Resumen Ejecutivo (Dashboard Principal) -->
+        <!-- Tab 0: Resumen General de Todo el Panel -->
         <div class="admin-panel active" id="adminPanel-resumen">
-          <div id="adminExecDashboard"></div>
+          <div id="adminExecDashboard">
+            <div class="admin-resumen-cards">
+              <div class="admin-report-card">
+                <h3>Ventas y Pedidos</h3>
+                <ul class="admin-report-list">
+                  <li><span>Ventas activas</span><strong>₡26.660</strong></li>
+                  <li><span>Monto cobrado</span><strong>₡18.300</strong></li>
+                  <li><span>Saldo por cobrar</span><strong>₡8.360</strong></li>
+                  <li><span>Pedidos activos / entregados</span><strong>3 en curso · 1 entregado</strong></li>
+                </ul>
+              </div>
+              <div class="admin-report-card">
+                <h3>Inventario y Máquinas</h3>
+                <ul class="admin-report-list">
+                  <li><span>Ítems en inventario</span><strong>15 registrados</strong></li>
+                  <li><span>Alertas de stock bajo</span><strong>1 por reponer</strong></li>
+                  <li><span>Equipos operativos</span><strong>5 de 5 OK</strong></li>
+                  <li><span>Insumos principales</span><strong>Tóner 85% · CMYK 78%</strong></li>
+                </ul>
+              </div>
+              <div class="admin-report-card">
+                <h3>Clientes, Crisis y CX</h3>
+                <ul class="admin-report-list">
+                  <li><span>Clientes en CRM</span><strong>4 fichas activas</strong></li>
+                  <li><span>Control de crisis</span><strong>2 casos abiertos</strong></li>
+                  <li><span>Satisfacción promedio</span><strong>★ 5.0 / 5</strong></li>
+                  <li><span>Intención de recompra</span><strong>100% volvería</strong></li>
+                </ul>
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- Tab 1: Ventas y Pedidos -->
@@ -1198,6 +1228,6 @@
     </div>
   </aside>
 
-  <script src="script.js" defer></script>
+  <script src="script.js?v=20261216v4" defer></script>
 </body>
 </html>

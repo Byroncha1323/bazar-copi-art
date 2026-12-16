@@ -1715,112 +1715,42 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (adminKpis) {
       adminKpis.innerHTML = `
-        <div class="admin-kpi-pill"><strong>${formatColones(totalSales)}</strong><span>Ventas Activas</span></div>
-        <div class="admin-kpi-pill"><strong>${formatColones(pendingBalance)}</strong><span>Saldo por Cobrar</span></div>
-        <div class="admin-kpi-pill"><strong>${orders.length}</strong><span>Pedidos</span></div>
-        <div class="admin-kpi-pill"><strong>${lowStockCount}</strong><span>Alertas Stock</span></div>
-        <div class="admin-kpi-pill"><strong>${opMachines}/${machines.length}</strong><span>Máquinas OK</span></div>
         <div class="admin-kpi-pill"><strong>${clients.length}</strong><span>Clientes CRM</span></div>
+        <div class="admin-kpi-pill"><strong>${orders.length}</strong><span>Pedidos</span></div>
+        <div class="admin-kpi-pill"><strong>${formatColones(totalSales)}</strong><span>Ventas Activas</span></div>
+        <div class="admin-kpi-pill"><strong>${crisisPendientes}</strong><span>Casos Abiertos</span></div>
         <div class="admin-kpi-pill"><strong>${avgRating}/5</strong><span>Satisfacción CX</span></div>
       `;
     }
 
-    /* Tab 0: Resumen Ejecutivo (Dashboard Principal) */
+    /* Tab 0: Resumen General de Todo el Panel (Estilo Angel Moon) */
     if (adminExecDashboard) {
       const collectionPct = totalSales > 0 ? Math.min(100, Math.round((totalCollected / totalSales) * 100)) : 0;
-      const sinpeSales = activeOrders
-        .filter((o) => String(o.pay || "").toLowerCase().includes("sinpe"))
-        .reduce((sum, o) => sum + (Number(o.price) || 0), 0);
-      const cashSales = Math.max(0, totalSales - sinpeSales);
-      const sinpePct = totalSales > 0 ? Math.round((sinpeSales / totalSales) * 100) : 0;
-      const cashPct = totalSales > 0 ? Math.max(0, 100 - sinpePct) : 0;
-
       const inProgressOrders = activeOrders.filter(
-        (o) => o.status === "Pendiente" || o.status === "En Proceso" || o.status === "Listo para Retiro" || o.status === "Apartado 50%"
+        (o) =>
+          o.status === "Pendiente" ||
+          o.status === "En Proceso" ||
+          o.status === "Listo para Retiro" ||
+          o.status === "Apartado 50%"
       );
-      const completedOrdersCount = activeOrders.filter(
-        (o) => o.status === "Entregado" || o.status === "Pagado"
-      ).length;
-      const completionPct = activeOrders.length > 0 ? Math.round((completedOrdersCount / activeOrders.length) * 100) : 0;
 
-      // Categoría con mayor facturación
       const catTotals = {};
       activeOrders.forEach((o) => {
         const key = o.category || "General";
         catTotals[key] = (catTotals[key] || 0) + (Number(o.price) || 0);
       });
       const topCatEntry = Object.entries(catTotals).sort((a, b) => b[1] - a[1])[0];
-      const topCategoryLabel = topCatEntry
-        ? `${topCatEntry[0]} (${formatColones(topCatEntry[1])})`
-        : "Sin ventas registradas";
+      const topCategoryLabel = topCatEntry ? topCatEntry[0] : "Sin registros";
 
-      // Alertas accionables inteligentes
       const lowStockItems = inventory.filter((i) => Number(i.stock) <= Number(i.minStock));
+      const totalMeterPages = machines.reduce((acc, m) => acc + (Number(m.meterCount) || 0), 0);
       const nonOpMachines = machines.filter((m) => m.status !== "Operativa");
-      const alerts = [];
 
-      if (inProgressOrders.length > 0) {
-        alerts.push({
-          tone: "is-warn",
-          title: `${inProgressOrders.length} pedido(s) en curso o listos para retiro`,
-          sub: `Incluye encargos pendientes de entrega o preparación en tienda.`,
-          tab: "registros",
-          cta: "Ver pedidos →",
-        });
-      }
-      if (pendingBalance > 0) {
-        alerts.push({
-          tone: "is-warn",
-          title: `${formatColones(pendingBalance)} pendientes por cobrar`,
-          sub: `Saldos de apartados del 50% o pedidos por liquidar contra retiro.`,
-          tab: "registros",
-          cta: "Revisar cobros →",
-        });
-      }
-      if (lowStockItems.length > 0) {
-        const names = lowStockItems.slice(0, 2).map((i) => `${i.name} (${i.stock} ${i.unit})`).join(", ");
-        alerts.push({
-          tone: "is-warn",
-          title: `${lowStockItems.length} alerta(s) de inventario bajo`,
-          sub: names,
-          tab: "inventario",
-          cta: "Reponer stock →",
-        });
-      } else {
-        alerts.push({
-          tone: "is-ok",
-          title: "Inventario al día",
-          sub: `Todos los ${inventory.length} productos e insumos superan el mínimo.`,
-          tab: "inventario",
-          cta: "Ver inventario →",
-        });
-      }
-      if (nonOpMachines.length > 0) {
-        alerts.push({
-          tone: "is-warn",
-          title: `${nonOpMachines.length} equipo(s) requieren atención`,
-          sub: nonOpMachines.map((m) => `${m.name}: ${m.status}`).join(" · "),
-          tab: "maquinas",
-          cta: "Ver máquinas →",
-        });
-      } else {
-        alerts.push({
-          tone: "is-ok",
-          title: `${opMachines}/${machines.length} máquinas operativas`,
-          sub: "Fotocopiadora, impresora color, emplasticadora y guillotina listas.",
-          tab: "maquinas",
-          cta: "Ver equipos →",
-        });
-      }
-      if (crisisPendientes > 0) {
-        alerts.push({
-          tone: "is-warn",
-          title: `${crisisPendientes} caso(s) de seguimiento abiertos`,
-          sub: "Revisa respuestas multicanal o recordatorios pendientes.",
-          tab: "quejas",
-          cta: "Control de crisis →",
-        });
-      }
+      const frecuentesCount = clients.filter((c) => c.segment === "Frecuente").length;
+      const nuevosCount = clients.filter((c) => c.segment === "Nuevo").length;
+      const riesgoClients = clients.filter((c) => c.segment === "En riesgo");
+      const crisisResolved = crises.filter((c) => c.status === "Resuelto").length;
+      const rebuyCount = sats.filter((s) => s.rebuy === "Sí").length;
 
       const recentOrders = orders.slice(0, 4);
       const recentRowsHTML = recentOrders.length
@@ -1833,9 +1763,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 <tr>
                   <td><strong>${escapeHTML(o.id)}</strong><br><small>${escapeHTML(o.date)}</small></td>
                   <td><strong>${escapeHTML(o.name)}</strong><br><small>${escapeHTML(o.phone)}</small></td>
-                  <td>${escapeHTML(o.category)}<br><small>${escapeHTML(o.details)}</small></td>
+                  <td>${escapeHTML(o.category)}</td>
                   <td><strong>${price ? formatColones(price) : "Por cotizar"}</strong>${saldo > 0 ? `<br><small>Saldo: ${formatColones(saldo)}</small>` : ""}</td>
-                  <td><span class="stock-badge ${o.status === "Entregado" || o.status === "Pagado" ? "ok" : "low"}">${escapeHTML(o.status)}</span></td>
+                  <td>${escapeHTML(o.status)}</td>
                   <td>
                     <a href="${buildWhatsAppUrl(waMsg, o.phone)}" target="_blank" rel="noopener noreferrer" class="admin-mini-btn">WhatsApp</a>
                   </td>
@@ -1843,123 +1773,167 @@ document.addEventListener("DOMContentLoaded", () => {
               `;
             })
             .join("")
-        : `<tr><td colspan="6">Aún no hay pedidos registrados.</td></tr>`;
+        : `<tr><td colspan="6">No hay pedidos registrados.</td></tr>`;
+
+      const priorityItems = [];
+      if (pendingBalance > 0 || inProgressOrders.length > 0) {
+        priorityItems.push({
+          title: `Pedidos y Cobros: ${inProgressOrders.length} en curso · Saldo ${formatColones(pendingBalance)}`,
+          sub: `Cobrado hasta ahora: ${formatColones(totalCollected)} (${collectionPct}%)`,
+          tab: "registros",
+          btn: "Ir a Pedidos",
+        });
+      }
+      if (lowStockItems.length > 0) {
+        priorityItems.push({
+          title: `Inventario: ${lowStockItems.length} producto(s) con stock bajo`,
+          sub: lowStockItems.map((i) => `${i.name} (${i.stock} ${i.unit} / mín. ${i.minStock})`).join(" · "),
+          tab: "inventario",
+          btn: "Reponer",
+        });
+      } else {
+        priorityItems.push({
+          title: `Inventario completo (${inventory.length} ítems al día)`,
+          sub: "Todos los productos e insumos superan el stock mínimo.",
+          tab: "inventario",
+          btn: "Ver stock",
+        });
+      }
+      if (riesgoClients.length > 0) {
+        priorityItems.push({
+          title: `Clientes CRM: ${riesgoClients.length} cliente(s) en seguimiento`,
+          sub: riesgoClients.map((c) => `${c.name} (${c.notes || c.prefs})`).join(" · "),
+          tab: "clientes",
+          btn: "Ver CRM",
+        });
+      }
+      if (nonOpMachines.length > 0) {
+        priorityItems.push({
+          title: `Máquinas: ${nonOpMachines.length} equipo(s) requieren revisión`,
+          sub: nonOpMachines.map((m) => `${m.name}: ${m.status}`).join(" · "),
+          tab: "maquinas",
+          btn: "Revisar",
+        });
+      } else {
+        priorityItems.push({
+          title: `Máquinas: ${opMachines}/${machines.length} equipos operativos`,
+          sub: `Fotocopiadora (${machines[0]?.supplyLevel || "OK"}) · Color (${machines[1]?.supplyLevel || "OK"})`,
+          tab: "maquinas",
+          btn: "Equipos",
+        });
+      }
+      if (crisisPendientes > 0) {
+        priorityItems.push({
+          title: `Control de Crisis: ${crisisPendientes} caso(s) abiertos`,
+          sub: `${crisisResolved} caso(s) resueltos en seguimiento multicanal.`,
+          tab: "quejas",
+          btn: "Atender",
+        });
+      }
+      priorityItems.push({
+        title: `Satisfacción CX (${avgRating}/5) y Reportes`,
+        sub: `${rebuyCount} de ${sats.length} clientes volverían · Respaldo CSV activo.`,
+        tab: "reportes",
+        btn: "Reportes",
+      });
 
       adminExecDashboard.innerHTML = `
-        <div class="exec-quick-bar">
-          <div class="exec-quick-title">
-            <strong>Panorama General del Negocio · Bazar Copi Art</strong>
-            <span>Categoría líder actual: ${escapeHTML(topCategoryLabel)}</span>
+        <div class="admin-resumen-cards">
+          <div class="admin-report-card">
+            <div class="admin-card-head">
+              <h3>Resumen de Pedidos y Ventas</h3>
+              <button type="button" class="admin-mini-btn js-exec-action" data-jump="registros">Pedidos →</button>
+            </div>
+            <ul class="admin-report-list">
+              <li><span>Ventas activas</span><strong>${formatColones(totalSales)}</strong></li>
+              <li><span>Cobrado (SINPE / Efectivo)</span><strong>${formatColones(totalCollected)} (${collectionPct}%)</strong></li>
+              <li><span>Saldo por cobrar</span><strong>${formatColones(pendingBalance)}</strong></li>
+              <li><span>En curso / Entregados</span><strong>${inProgressOrders.length} activos · ${entregados} entregados</strong></li>
+              <li><span>Mayor demanda</span><strong>${escapeHTML(topCategoryLabel)}</strong></li>
+            </ul>
           </div>
-          <div class="exec-quick-actions">
-            <button type="button" class="btn btn-primary btn-sm js-exec-action" data-jump="registros" data-open-form="adminNewOrderForm">+ Registrar venta</button>
-            <button type="button" class="btn btn-outline btn-sm js-exec-action" data-jump="inventario" data-open-form="adminNewInvForm">+ Agregar producto</button>
-            <button type="button" class="btn btn-outline btn-sm js-exec-action" data-jump="clientes" data-open-form="adminNewClientForm">+ Nuevo cliente</button>
+
+          <div class="admin-report-card">
+            <div class="admin-card-head">
+              <h3>Inventario y Máquinas</h3>
+              <div class="admin-card-links">
+                <button type="button" class="admin-mini-btn js-exec-action" data-jump="inventario">Stock →</button>
+                <button type="button" class="admin-mini-btn js-exec-action" data-jump="maquinas">Equipos →</button>
+              </div>
+            </div>
+            <ul class="admin-report-list">
+              <li><span>Productos e insumos</span><strong>${inventory.length} registrados</strong></li>
+              <li><span>Alertas de stock bajo</span><strong>${lowStockCount ? `${lowStockCount} por reponer` : "0 alertas"}</strong></li>
+              <li><span>Máquinas operativas</span><strong>${opMachines} de ${machines.length} OK</strong></li>
+              <li><span>Contador acumulado</span><strong>${totalMeterPages.toLocaleString("es-CR")} usos</strong></li>
+              <li><span>Insumos principales</span><strong>${escapeHTML(machines[0]?.supplyLevel || "Tóner OK")} · ${escapeHTML(machines[1]?.supplyLevel || "Tinta OK")}</strong></li>
+            </ul>
+          </div>
+
+          <div class="admin-report-card">
+            <div class="admin-card-head">
+              <h3>Clientes, Crisis y Calidad</h3>
+              <div class="admin-card-links">
+                <button type="button" class="admin-mini-btn js-exec-action" data-jump="clientes">CRM →</button>
+                <button type="button" class="admin-mini-btn js-exec-action" data-jump="quejas">Crisis →</button>
+              </div>
+            </div>
+            <ul class="admin-report-list">
+              <li><span>Clientes CRM</span><strong>${clients.length} (Frec: ${frecuentesCount} · Nuevos: ${nuevosCount})</strong></li>
+              <li><span>Clientes en seguimiento</span><strong>${riesgoClients.length} en riesgo</strong></li>
+              <li><span>Control de crisis</span><strong>${crisisPendientes} abiertos · ${crisisResolved} resueltos</strong></li>
+              <li><span>Satisfacción (CX)</span><strong>★ ${avgRating} / 5 (${sats.length} opiniones)</strong></li>
+              <li><span>Intención de recompra</span><strong>${rebuyCount} de ${sats.length} volverían</strong></li>
+            </ul>
           </div>
         </div>
 
-        <div class="exec-summary-grid">
-          <div class="exec-stat-card is-green">
-            <span class="exec-stat-label">Ventas Activas</span>
-            <strong class="exec-stat-value">${formatColones(totalSales)}</strong>
-            <span class="exec-stat-sub">Cobrado: ${formatColones(totalCollected)} (${collectionPct}%)</span>
-          </div>
-          <div class="exec-stat-card is-gold">
-            <span class="exec-stat-label">Saldo por Cobrar</span>
-            <strong class="exec-stat-value">${formatColones(pendingBalance)}</strong>
-            <span class="exec-stat-sub">${activeOrders.filter((o) => (Number(o.price) || 0) > (Number(o.abono) || 0)).length} pedido(s) con saldo pendiente</span>
-          </div>
-          <div class="exec-stat-card">
-            <span class="exec-stat-label">Flujo de Pedidos</span>
-            <strong class="exec-stat-value">${inProgressOrders.length} en curso</strong>
-            <span class="exec-stat-sub">${entregados} entregado(s) de ${orders.length} totales</span>
-          </div>
-          <div class="exec-stat-card is-green">
-            <span class="exec-stat-label">Clientes y Calidad</span>
-            <strong class="exec-stat-value">★ ${avgRating}/5</strong>
-            <span class="exec-stat-sub">${clients.length} clientes CRM · ${opMachines}/${machines.length} máquinas OK</span>
-          </div>
-        </div>
-
-        <div class="exec-split-grid">
-          <div class="exec-panel-box">
-            <div class="exec-panel-head">
-              <h3>Indicadores de Cobro y Canales de Pago</h3>
-              <button type="button" class="admin-mini-btn js-exec-action" data-jump="reportes">Ver reporte completo →</button>
+        <div class="admin-resumen-split">
+          <div class="admin-report-card">
+            <div class="admin-card-head">
+              <h3>Últimos Pedidos Registrados</h3>
+              <div class="admin-card-links">
+                <button type="button" class="admin-mini-btn js-exec-action" data-jump="registros" data-open-form="adminNewOrderForm">+ Nuevo pedido</button>
+                <button type="button" class="admin-mini-btn js-exec-action" data-jump="registros">Ver todos (${orders.length}) →</button>
+              </div>
             </div>
-            <div class="exec-bar-list">
-              <div>
-                <div class="exec-bar-top">
-                  <span>Efectividad de cobro (${formatColones(totalCollected)} de ${formatColones(totalSales)})</span>
-                  <strong>${collectionPct}%</strong>
-                </div>
-                <div class="exec-bar-track"><div class="exec-bar-fill is-green" style="width: ${collectionPct}%"></div></div>
-              </div>
-              <div>
-                <div class="exec-bar-top">
-                  <span>Ventas por SINPE Móvil (${formatColones(sinpeSales)})</span>
-                  <strong>${sinpePct}%</strong>
-                </div>
-                <div class="exec-bar-track"><div class="exec-bar-fill" style="width: ${sinpePct}%"></div></div>
-              </div>
-              <div>
-                <div class="exec-bar-top">
-                  <span>Ventas en Efectivo (${formatColones(cashSales)})</span>
-                  <strong>${cashPct}%</strong>
-                </div>
-                <div class="exec-bar-track"><div class="exec-bar-fill" style="width: ${cashPct}%"></div></div>
-              </div>
-              <div>
-                <div class="exec-bar-top">
-                  <span>Pedidos pagados o entregados (${completedOrdersCount}/${activeOrders.length})</span>
-                  <strong>${completionPct}%</strong>
-                </div>
-                <div class="exec-bar-track"><div class="exec-bar-fill is-green" style="width: ${completionPct}%"></div></div>
-              </div>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Código</th>
+                    <th>Cliente</th>
+                    <th>Servicio</th>
+                    <th>Monto</th>
+                    <th>Estado</th>
+                    <th>Acción</th>
+                  </tr>
+                </thead>
+                <tbody>${recentRowsHTML}</tbody>
+              </table>
             </div>
           </div>
 
-          <div class="exec-panel-box">
-            <div class="exec-panel-head">
-              <h3>Atención Prioritaria de Hoy</h3>
+          <div class="admin-report-card">
+            <div class="admin-card-head">
+              <h3>Estado por Área del Panel</h3>
+              <button type="button" class="admin-mini-btn js-exec-action" data-jump="reportes">Seguridad →</button>
             </div>
-            <div class="exec-alert-list">
-              ${alerts
+            <ul class="admin-security-list">
+              ${priorityItems
                 .map(
-                  (a) => `
-                <div class="exec-alert-item ${a.tone}">
-                  <div class="exec-alert-text">
-                    <strong>${escapeHTML(a.title)}</strong>
-                    <span>${escapeHTML(a.sub)}</span>
+                  (p) => `
+                <li class="admin-priority-item">
+                  <div>
+                    <strong>${escapeHTML(p.title)}</strong>
+                    <small>${escapeHTML(p.sub)}</small>
                   </div>
-                  <button type="button" class="admin-mini-btn js-exec-action" data-jump="${escapeHTML(a.tab)}">${escapeHTML(a.cta)}</button>
-                </div>
+                  <button type="button" class="admin-mini-btn js-exec-action" data-jump="${escapeHTML(p.tab)}">${escapeHTML(p.btn)}</button>
+                </li>
               `
                 )
                 .join("")}
-            </div>
-          </div>
-        </div>
-
-        <div class="exec-panel-box">
-          <div class="exec-panel-head">
-            <h3>Últimos Pedidos Recientes</h3>
-            <button type="button" class="admin-mini-btn js-exec-action" data-jump="registros">Gestionar todos (${orders.length}) →</button>
-          </div>
-          <div class="admin-table-wrap">
-            <table class="admin-table">
-              <thead>
-                <tr>
-                  <th>Código / Fecha</th>
-                  <th>Cliente</th>
-                  <th>Servicio / Detalle</th>
-                  <th>Monto</th>
-                  <th>Estado</th>
-                  <th>Contacto</th>
-                </tr>
-              </thead>
-              <tbody>${recentRowsHTML}</tbody>
-            </table>
+            </ul>
           </div>
         </div>
       `;
